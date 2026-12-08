@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261012-brand-font">
+  <link rel="stylesheet" href="styles.css?v=20261208-handy-upgrade">
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="site-loader" id="site-loader" aria-hidden="true"><div class="loader-mark"><img src="assets/logo.png" alt=""><span></span></div></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -149,7 +150,10 @@
           </div>
           <label class="course-search">
             <span>Search courses</span>
-            <input id="course-search" type="search" placeholder="Search by course name" autocomplete="off">
+            <div class="course-search-box">
+              <input id="course-search" type="search" placeholder="Search by course name" autocomplete="off">
+              <button class="course-search-clear" id="course-search-clear" type="button" aria-label="Clear course search" hidden>×</button>
+            </div>
           </label>
         </div>
         <div class="course-filters" id="course-filters" aria-label="Filter courses"></div>
@@ -293,6 +297,7 @@
             <textarea name="message" rows="4" placeholder="Write your enquiry"></textarea>
           </label>
           <button class="button button-whatsapp form-submit" type="submit">Send Enquiry on WhatsApp</button>
+          <p class="form-status" id="enquiry-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </section>
@@ -331,11 +336,26 @@
     </div>
   </footer>
 
-  <a class="floating-whatsapp" href="https://wa.me/916297193609" target="_blank" rel="noopener" aria-label="Contact on WhatsApp">WhatsApp</a>
+  <div class="floating-actions" aria-label="Quick actions">
+    <button class="floating-top" id="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+    <a class="floating-whatsapp" href="https://wa.me/916297193609" target="_blank" rel="noopener" aria-label="Contact on WhatsApp">WhatsApp</a>
+  </div>
 
-  <dialog class="lightbox" id="lightbox">
-    <button type="button" id="lightbox-close" aria-label="Close image">Close</button>
+  <nav class="mobile-dock" aria-label="Quick mobile actions">
+    <a href="#courses">Courses</a>
+    <a href="online-admission.html">Online Admission</a>
+    <a href="tel:6297193609">Call</a>
+    <a class="mobile-dock-wa" href="https://wa.me/916297193609" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Expanded gallery photo">
+    <div class="lightbox-bar">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 12</span>
+      <button type="button" id="lightbox-close" aria-label="Close image">Close</button>
+    </div>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">‹</button>
     <img id="lightbox-image" src="" alt="Expanded gallery image">
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">›</button>
   </dialog>
 
   <script src="script.js"></script>

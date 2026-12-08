@@ -815,3 +815,214 @@ nav a{transition:color .25s ease,background .25s ease,transform .25s ease}
   .brand strong { font-size: .64rem; }
   .brand small { font-size: .49rem; letter-spacing: .1em; }
 }
+
+/* =====================================================================
+   Upgraded Animations & Handy Controls (zero text/topic changes)
+   ===================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 250;
+  background: linear-gradient(90deg, #08a5c8, #6fe4f6, #18a957);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
+/* Active Nav Highlight */
+#site-nav a { position: relative; }
+#site-nav a.is-active { color: #73e6f5; }
+#site-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: #73e6f5;
+}
+#site-nav a.nav-cta.is-active::after { display: none; }
+
+/* Interactive Hero Dots & Smooth Button Press */
+.hero-dot { cursor: pointer; }
+.hero-dot:hover { background: rgba(255, 255, 255, 0.85); transform: scale(1.15); }
+.button:active, .course-filter:active, .course-more:active, .help-card:active {
+  transform: scale(0.97) !important;
+}
+
+/* Handy Course Search Clear & Staggered Card Animation */
+.course-search-box { position: relative; display: flex; align-items: center; }
+.course-search-box input { padding-right: 44px; }
+.course-search-clear {
+  position: absolute;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.course-search-clear:hover { background: rgba(110, 225, 241, 0.35); transform: scale(1.06); }
+.course-search-clear[hidden] { display: none !important; }
+
+@keyframes cardSlideUp {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.course-card-enter {
+  animation: cardSlideUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--stagger, 0ms);
+}
+
+/* Smooth Mobile Nav Drawer Entrance */
+@keyframes navDrawerIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 780px) {
+  nav.open { animation: navDrawerIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  #site-nav a.is-active::after { display: none; }
+}
+
+/* Enquiry Inline Confirmation Status */
+.form-status {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #e8f8ef;
+  border: 1px solid #a7e3bf;
+  color: #126134;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.form-status[hidden] { display: none !important; }
+
+/* Floating Actions Stack (Back to Top + WhatsApp) */
+.floating-actions {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 85;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.floating-actions .floating-whatsapp { position: static; }
+.floating-top {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(115, 230, 245, 0.45);
+  border-radius: 50%;
+  background: rgba(9, 26, 54, 0.92);
+  color: #73e6f5;
+  font-size: 1.2rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(5, 22, 49, 0.3);
+  backdrop-filter: blur(8px);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.floating-top:hover { background: var(--cyan); color: #ffffff; transform: translateY(-3px); }
+.floating-top[hidden] { display: none !important; }
+
+/* Lightbox Controls (Counter + Prev/Next) */
+.lightbox-bar {
+  position: absolute;
+  inset: -46px 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.lightbox-counter {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.lightbox-bar #lightbox-close { position: static; }
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(7, 23, 49, 0.78);
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+.lightbox-nav:hover { background: var(--cyan); }
+.lightbox-prev { left: 12px; }
+.lightbox-next { right: 12px; }
+
+/* Mobile Bottom Handy Dock (Thumb-Reachable Quick Actions) */
+.mobile-dock { display: none; }
+@media (max-width: 780px) {
+  body { padding-bottom: 66px; }
+  .floating-actions { right: 14px; bottom: 78px; }
+  .floating-actions .floating-whatsapp { display: none; }
+  .mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: rgba(7, 23, 49, 0.96);
+    border-top: 1px solid rgba(115, 230, 245, 0.22);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -8px 26px rgba(4, 14, 32, 0.28);
+  }
+  .mobile-dock a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 6px 4px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e9f4ff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.15;
+  }
+  .mobile-dock a.mobile-dock-wa {
+    background: var(--green);
+    color: #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress, .course-card-enter, nav.open { animation: none !important; transition: none !important; }
+}

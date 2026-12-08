@@ -5,112 +5,438 @@
 <meta name="theme-color" content="#0a1730"><title>Online Admission | Rabindra Institute for Health Training</title>
 <link rel="icon" href="assets/logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0a1730;--cyan:#08a5c8;--ink:#18283b;--muted:#64748b;--line:#dbe4eb;--mist:#f3f7fa}*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:15px/1.55 "Montserrat",Arial,sans-serif}.top{background:var(--navy);color:#fff;padding:16px 4%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:50%}.brand strong{display:block;font-size:14px;letter-spacing:.04em}.brand small{font-size:10px;letter-spacing:.16em}.top a.back{color:#fff;text-decoration:none;border:1px solid #ffffff55;border-radius:10px;padding:9px 13px;font-size:13px}.wrap{width:min(1050px,94%);margin:28px auto 60px}.intro{background:#fff;padding:24px;border-radius:18px;border:1px solid var(--line);margin-bottom:20px}.intro h1{margin:0 0 8px;color:var(--navy);font-size:clamp(24px,4vw,34px)}.intro p{margin:0;color:var(--muted)}.notice{margin-top:14px;padding:12px 14px;border-left:4px solid var(--cyan);background:#effbfe;border-radius:8px;font-size:13px}.form-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 10px 28px #0a17300a}.form-card h2{font-size:19px;color:var(--navy);margin:0 0 18px}.form-card h3{font-size:14px;margin:22px 0 10px;color:#0a657b}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#334155}input,select,textarea{width:100%;min-height:43px;border:1px solid #cbd5e1;border-radius:9px;padding:10px 11px;background:#fff;color:#18283b;font:inherit;font-size:14px}input[type=file]{padding:8px}input:focus,select:focus,textarea:focus{outline:2px solid #08a5c833;border-color:var(--cyan)}.hint{font-size:11px;color:var(--muted);margin-top:4px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}th,td{border:1px solid var(--line);padding:8px;text-align:left;font-size:12px}th{background:#eff5f8}.checkrow{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-size:13px}.checkrow input{width:17px;min-height:17px;margin-top:2px;flex:0 0 auto}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn{border:0;border-radius:10px;padding:13px 18px;font:700 14px Montserrat,Arial;cursor:pointer}.primary{background:var(--cyan);color:#fff}.secondary{background:var(--navy);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.preview{display:none}.preview img{max-width:130px;max-height:130px;object-fit:contain;border:1px solid var(--line);padding:5px;border-radius:8px}.required{color:#c62828}.footer-note{text-align:center;color:var(--muted);font-size:12px;margin:22px 0}
-.doc{background:#fff;color:#111;padding:14mm;min-height:270mm;font:11pt/1.45 Arial,sans-serif}.doc h1,.doc h2,.doc h3{text-align:center;margin:4px 0}.doc h1{font-size:17pt}.doc h2{font-size:14pt}.doc h3{font-size:12pt}.doc p{margin:7px 0}.doc .center{text-align:center}.doc .docrow{display:flex;gap:12px;border-bottom:1px dotted #888;padding:5px 0}.doc .docrow b{min-width:185px}.doc table{min-width:0}.doc th,.doc td{font-size:9pt;color:#111;border:1px solid #555}.doc .signature{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:46px;align-items:end;break-inside:avoid}.doc .signature-cell{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.doc .candidate-signature{align-items:center}.doc .candidate-signature .photo{width:145px;height:48px;object-fit:contain;object-position:center bottom;margin-bottom:7px}.doc .organiser-signature{padding-top:55px}.doc .sigline{border-top:1px solid #111;text-align:center;padding-top:6px;min-width:0;width:100%;font-size:9pt}.doc .photo{width:90px;height:115px;object-fit:contain;object-position:center}.doc .declaration{font-size:9.5pt;text-align:justify;margin:8px 0}.doc .pagebreak{break-before:page;page-break-before:always}
-@media(max-width:650px){.top{padding:12px 4%}.brand img{width:42px;height:42px}.brand strong{font-size:11px}.brand small{font-size:8px}.wrap{margin-top:16px}.intro,.form-card{padding:17px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.actions .btn{width:100%}}
-@media print{body{background:#fff}.top,.wrap,.preview,.footer-note{display:none!important}#printArea{display:block!important}.doc{padding:12mm;min-height:0;box-shadow:none}.doc.pagebreak{break-before:page;page-break-before:always}@page{size:A4;margin:0}}
+:root{--navy:#0a1730;--cyan:#08a5c8;--ink:#18283b;--muted:#64748b;--line:#dbe4eb;--mist:#f3f7fa;--green:#16a34a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:116px}
+body{margin:0;background:#f4f7fb;color:#17243a;font:15px/1.55 Inter,"Montserrat",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:90;background:#081a36;color:#fff;padding:13px max(4%,calc((100% - 1120px)/2));border-bottom:3px solid #08a5c8;display:flex;align-items:center;justify-content:space-between;gap:16px;box-shadow:0 8px 24px rgba(8,26,54,.14)}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:0}
+.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:50%;padding:2px;flex:0 0 auto}
+.brand strong{display:block;font-size:13px;letter-spacing:.08em}
+.brand small{display:block;margin-top:3px;color:#76dff0;font-size:9px;letter-spacing:.17em}
+.top a.back{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:9px 14px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .18s ease,border-color .18s ease}
+.top a.back:hover{background:rgba(255,255,255,.12);border-color:#76dff0}
 
-/* Refined admission experience */
-body{background:#f4f7fb;color:#17243a;font-family:Inter,"Montserrat",Arial,sans-serif}
-.top{padding:14px max(4%,calc((100% - 1120px)/2));background:#081a36;border-bottom:3px solid #08a5c8}
-.brand img{width:50px;height:50px;padding:2px}
-.brand strong{font-size:13px;letter-spacing:.08em}
-.brand small{display:block;margin-top:4px;color:#76dff0;font-size:9px;letter-spacing:.17em}
-.top a.back{border-radius:6px;padding:9px 14px;font-weight:600}
-.wrap{width:min(900px,94%);margin:30px auto 64px}
-.intro{padding:28px 30px;border-radius:10px;border:1px solid #dce5ef;box-shadow:0 8px 24px rgba(8,26,54,.045);border-top:4px solid #08a5c8}
-.intro h1{font-size:clamp(25px,4vw,32px);letter-spacing:-.035em}
-.intro p{font-size:13px;font-weight:600;color:#53647a}
-.notice{background:#f2f9fc;border:1px solid #d9eef4;border-left:4px solid #08a5c8;border-radius:5px;color:#40546b;line-height:1.65}
-.form-card{padding:26px 30px;margin:16px 0;border-radius:10px;border:1px solid #dce5ef;box-shadow:0 6px 20px rgba(8,26,54,.035)}
-.form-card h2{font-size:17px;letter-spacing:-.01em;padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid #e7edf3}
+.wrap{width:min(920px,94%);margin:24px auto 64px}
+.intro{background:#fff;padding:26px 28px;border-radius:14px;border:1px solid #dce5ef;border-top:4px solid #08a5c8;margin-bottom:16px;box-shadow:0 8px 24px rgba(8,26,54,.045)}
+.intro h1{margin:0 0 8px;color:var(--navy);font-size:clamp(24px,4vw,32px);letter-spacing:-.035em}
+.intro p{margin:0;color:#53647a;font-size:13px;font-weight:600}
+.notice{margin-top:14px;padding:12px 14px;background:#f2f9fc;border:1px solid #d9eef4;border-left:4px solid #08a5c8;border-radius:8px;font-size:13px;color:#40546b;line-height:1.65}
+
+/* Handy Progress & Section Jump Bar */
+.form-tracker{position:sticky;top:76px;z-index:80;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid #dce5ef;border-radius:12px;padding:12px 16px;margin-bottom:16px;box-shadow:0 10px 28px rgba(8,26,54,.07)}
+.tracker-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:9px}
+.tracker-stats{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;color:#1e3a5f}
+.tracker-pct{padding:3px 9px;border-radius:999px;background:#e0f7fb;color:#087d98;font-weight:800}
+.tracker-meta{display:flex;align-items:center;gap:10px}
+.draft-badge{font-size:11px;font-weight:700;color:#15803d;opacity:0;transition:opacity .25s ease}
+.draft-badge.is-visible{opacity:1}
+.reset-btn{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:7px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:background .15s ease,color .15s ease}
+.reset-btn:hover{background:#fee2e2;border-color:#fca5a5;color:#b91c1c}
+.progress-track{height:6px;width:100%;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:10px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#08a5c8,#16a34a);border-radius:999px;transition:width .28s ease}
+.step-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.step-pill{flex:0 0 auto;text-decoration:none;padding:6px 11px;border-radius:999px;background:#f1f5f9;border:1px solid #dbe4eb;color:#334155;font-size:11.5px;font-weight:700;white-space:nowrap;transition:background .16s ease,color .16s ease,border-color .16s ease}
+.step-pill:hover,.step-pill.is-active{background:#0a1730;color:#fff;border-color:#0a1730}
+
+.form-card{background:#fff;border:1px solid #dce5ef;border-radius:14px;padding:24px 28px;margin:16px 0;box-shadow:0 6px 20px rgba(8,26,54,.035);transition:border-color .2s ease,box-shadow .2s ease}
+.form-card:focus-within{border-color:#8ad9ea;box-shadow:0 12px 30px rgba(8,165,200,.08)}
+.form-card h2{font-size:17px;color:var(--navy);letter-spacing:-.01em;padding-bottom:12px;margin:0 0 18px;border-bottom:1px solid #e7edf3}
 .form-card h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#087d98;margin:20px 0 12px}
-.grid{gap:15px 18px}
-label{font-size:12px;color:#293b52}
-input,select,textarea{border:1px solid #d2dce7;border-radius:6px;min-height:44px;padding:10px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#293b52}
+.optional{font-weight:600;color:#64748b;font-size:11px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;color:#18283b;font:inherit;font-size:13.5px;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
 textarea{resize:vertical}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(8,165,200,.12);border-color:#08a5c8}
-.hint{line-height:1.55;color:#748196}
-.table-wrap{border:1px solid #dce5ef;border-radius:6px}
-table{min-width:590px}
-th{background:#f0f5f9;color:#31435a;font-size:11px;text-transform:uppercase;letter-spacing:.035em}
-td{background:#fff}
-td input{min-width:100px}
-.checkrow{line-height:1.55;color:#43536a}
-.checkrow input{accent-color:#078eac}
-.actions{padding-top:16px;border-top:1px solid #e7edf3}
-.btn{border-radius:6px;min-height:46px;padding:13px 20px;letter-spacing:.01em}
-.primary{background:#087f9c}
-.primary:hover{background:#06677f}
-.secondary{background:#102849}
-.footer-note{font-size:11px;letter-spacing:.025em}
-.doc{padding:13mm 14mm;font:10.5pt/1.4 Arial,sans-serif}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(8,165,200,.14);border-color:#08a5c8}
+input.is-invalid,select.is-invalid,textarea.is-invalid{border-color:#dc2626!important;background:#fef2f2!important;box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+input.is-valid{border-color:#22c55e}
+.hint{font-size:11.5px;color:#64748b;margin-top:5px;line-height:1.5}
+.hint.is-error{color:#dc2626;font-weight:600}
+.hint.is-ok{color:#15803d;font-weight:600}
+
+/* Enhanced Upload Boxes */
+.upload-box{position:relative;padding:12px;border:1.5px dashed #bfd0df;border-radius:10px;background:#f8fbfd;transition:border-color .18s ease,background .18s ease}
+.upload-box:hover{border-color:#08a5c8;background:#f1fafe}
+.upload-box.has-file{border-style:solid;border-color:#22c55e;background:#f2fdf6}
+.upload-box input[type=file]{min-height:38px;padding:6px;border:0;background:transparent;font-size:12.5px}
+.file-meta{display:none;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:6px 10px;border-radius:7px;background:#fff;border:1px solid #d1e7dd;font-size:11.5px;font-weight:600;color:#166534}
+.file-meta.is-visible{display:flex}
+.file-meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-clear{border:0;background:#fee2e2;color:#b91c1c;width:22px;height:22px;border-radius:50%;font-weight:800;cursor:pointer;flex:0 0 auto;display:grid;place-items:center}
+.preview{display:none;margin-top:10px}
+.preview img{max-width:130px;max-height:130px;object-fit:contain;border:1px solid var(--line);padding:4px;border-radius:8px;background:#fff}
+
+.checkrow{display:flex;align-items:flex-start;gap:10px;margin:10px 0 18px;padding:12px 14px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;font-size:13px;line-height:1.55;color:#334155}
+.checkrow input{width:18px;min-height:18px;margin-top:2px;flex:0 0 auto;accent-color:#087f9c;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #e7edf3}
+.btn{border:0;border-radius:9px;min-height:48px;padding:13px 20px;font:700 14px Montserrat,Arial;cursor:pointer;transition:transform .16s ease,background .16s ease,box-shadow .16s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.primary{background:#087f9c;color:#fff;box-shadow:0 8px 20px rgba(8,127,156,.22)}
+.primary:hover:not(:disabled){background:#06677f}
+.secondary{background:#102849;color:#fff}
+.secondary:hover:not(:disabled){background:#183a68}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.required{color:#c62828}
+.footer-note{text-align:center;color:var(--muted);font-size:11.5px;margin:22px 0;letter-spacing:.025em}
+
+/* In-Page Status Banner (replaces alert()) */
+.status-banner{display:none;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:9px;font-size:13px;font-weight:600;line-height:1.5}
+.status-banner.is-visible{display:flex}
+.status-banner.is-success{background:#ecfdf5;border:1px solid #86efac;color:#166534}
+.status-banner.is-error{background:#fef2f2;border:1px solid #fca5a5;color:#991b1b}
+.status-banner button{border:0;background:transparent;color:inherit;font-size:16px;font-weight:800;cursor:pointer}
+
+/* In-Page PDF Preview Modal */
+.preview-dialog{width:min(920px,calc(100% - 24px));max-height:90vh;padding:0;border:0;border-radius:14px;background:#fff;box-shadow:0 28px 80px rgba(8,26,54,.35);overflow:hidden}
+.preview-dialog::backdrop{background:rgba(8,20,40,.75);backdrop-filter:blur(4px)}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:#0a1730;color:#fff}
+.preview-head strong{font-size:14px}
+.preview-head-actions{display:flex;gap:8px}
+.preview-head button{border:0;border-radius:7px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.preview-print-btn{background:#08a5c8;color:#fff}
+.preview-close-btn{background:rgba(255,255,255,.15);color:#fff}
+.preview-body{max-height:calc(90vh - 58px);overflow:auto;padding:14px;background:#e2e8f0}
+
+/* Print Document Styles */
+.doc{background:#fff;color:#111;padding:13mm 14mm;min-height:270mm;font:10.5pt/1.4 Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.doc h1,.doc h2,.doc h3{text-align:center;margin:4px 0}
 .doc h1{font-size:16pt;color:#102849;letter-spacing:.02em}
 .doc h2{font-size:13pt;color:#087f9c;border-bottom:1.5px solid #087f9c;padding-bottom:5px;margin:5px 0 10px}
 .doc h3{font-size:10.5pt;color:#102849;text-align:left;border-bottom:1px solid #cbd5df;padding-bottom:4px;margin:14px 0 7px}
-.doc .docrow{gap:10px;padding:4px 0;border-bottom:1px dotted #aeb9c5}
-.doc .docrow b{min-width:175px;color:#24364d}.doc .candidate-photo{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:12px 0 18px;min-height:120px;break-inside:avoid}.doc .candidate-photo span{font-size:8pt;color:#555}
-.doc .declaration{font-size:9pt;line-height:1.42}
-.doc .signature{margin-top:32px}
-@media(max-width:650px){
-.top{padding:11px 4%}
-.brand img{width:42px;height:42px}
-.wrap{width:94%;margin:16px auto 40px}
-.intro,.form-card{padding:18px 16px;border-radius:8px}
-.grid{gap:12px}
-.form-card h2{font-size:16px}
-}
+.doc p{margin:7px 0}
+.doc .center{text-align:center}
+.doc .docrow{display:flex;gap:10px;border-bottom:1px dotted #aeb9c5;padding:4px 0}
+.doc .docrow b{min-width:175px;color:#24364d}
+.doc .candidate-photo{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:12px 0 18px;min-height:120px;break-inside:avoid}
+.doc .candidate-photo span{font-size:8pt;color:#555}
+.doc .signature{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:32px;align-items:end;break-inside:avoid}
+.doc .signature-cell{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.doc .candidate-signature{align-items:center}
+.doc .candidate-signature .photo{width:145px;height:48px;object-fit:contain;object-position:center bottom;margin-bottom:7px}
+.doc .organiser-signature{padding-top:55px}
+.doc .sigline{border-top:1px solid #111;text-align:center;padding-top:6px;min-width:0;width:100%;font-size:9pt}
+.doc .photo{width:90px;height:115px;object-fit:contain;object-position:center}
+.doc .declaration{font-size:9pt;text-align:justify;margin:8px 0;line-height:1.42}
 
+@media(max-width:650px){
+  html{scroll-padding-top:134px}
+  .top{padding:11px 4%}
+  .brand img{width:40px;height:40px}
+  .brand strong{font-size:11px}
+  .brand small{font-size:8px}
+  .wrap{width:94%;margin:16px auto 40px}
+  .form-tracker{top:65px;padding:10px 12px}
+  .intro,.form-card{padding:18px 16px;border-radius:10px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .field.full{grid-column:auto}
+  .form-card h2{font-size:16px}
+  .actions .btn{width:100%}
+  .doc{padding:10px;min-height:auto}
+  .doc .docrow{flex-direction:column;gap:2px}
+  .doc .docrow b{min-width:0}
+}
+@media print{
+  body{background:#fff}
+  .top,.wrap,.preview-dialog,.footer-note{display:none!important}
+  #printArea{display:block!important}
+  .doc{padding:12mm;min-height:0;box-shadow:none}
+  @page{size:A4;margin:0}
+}
 </style></head>
 <body>
 <header class="top"><a class="brand" href="index.html"><img src="assets/logo.png" alt="RIHT logo"><span><strong>RABINDRA INSTITUTE</strong><small>FOR HEALTH TRAINING</small></span></a><a class="back" href="index.html">← Back to Home</a></header>
 <main class="wrap">
 <section class="intro"><h1>Online Admission Form</h1><p>Rabindra Institute for Health Training · Centre 67 · CMS &amp; ED (WHO)</p><div class="notice">Please complete all required fields carefully. Your information will be used to prepare one consolidated admission form containing all candidate details, FORM-F information, declarations, refund policy and Letter of Undertaking—without duplicate copies. This static website does not store submitted information on a server.</div></section>
-<form id="admissionForm">
-<section class="form-card"><h2>1. Candidate Details</h2><div class="grid">
+
+<div class="form-tracker" id="formTracker" aria-label="Form progress and quick navigation">
+  <div class="tracker-top">
+    <div class="tracker-stats">
+      <span class="tracker-pct" id="progressPct">0%</span>
+      <span id="progressText">0 of 0 required fields filled</span>
+    </div>
+    <div class="tracker-meta">
+      <span class="draft-badge" id="draftBadge">Draft saved</span>
+      <button class="reset-btn" type="button" id="resetDraftBtn">Reset Form</button>
+    </div>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <nav class="step-pills" aria-label="Form sections">
+    <a class="step-pill is-active" href="#sec-1">1. Candidate Details</a>
+    <a class="step-pill" href="#sec-2">2. Additional Details</a>
+    <a class="step-pill" href="#sec-3">3. Documents</a>
+    <a class="step-pill" href="#sec-4">4. Declaration</a>
+  </nav>
+</div>
+
+<form id="admissionForm" novalidate>
+<section class="form-card" id="sec-1"><h2>1. Candidate Details</h2><div class="grid">
 <div class="field"><label>Session <i class="required">*</i></label><select name="session" required><option value="">Select Session</option><option value="January Session">January Session</option><option value="July Session" selected>July Session</option></select><div class="hint">Choose one of the fixed admission sessions.</div></div>
 <div class="field"><label>Year <i class="required">*</i></label><select name="year" required><option value="">Select Year</option><option>2026</option><option selected>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option><option>2032</option><option>2033</option><option>2034</option><option>2035</option></select></div>
 <div class="field full"><label>Course Name <i class="required">*</i></label><select name="course" required><option value="C.M.S AND E.D (WHO)" selected>C.M.S AND E.D (WHO)</option></select><div class="hint">Course name is fixed and can only be selected from the institute's approved list. More course options can be added later.</div></div>
-<div class="field"><label>Candidate's Full Name <i class="required">*</i></label><input name="name" required></div>
+<div class="field"><label>Candidate's Full Name <i class="required">*</i></label><input name="name" autocomplete="name" required></div>
 <div class="field"><label>Father's / Husband's Name <i class="required">*</i></label><input name="guardian" required></div>
 <div class="field full"><label>Full Address <i class="required">*</i></label><textarea name="address" rows="3" placeholder="House / Village, Post Office, District, State, PIN Code" required></textarea><div class="hint">Enter your complete address only once.</div></div>
-<div class="field"><label>Sex</label><select name="sex" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
-<div class="field"><label>Marital Status</label><select name="marital" required><option value="">Select</option><option>Unmarried</option><option>Married</option><option>Other</option></select></div>
+<div class="field"><label>Sex <i class="required">*</i></label><select name="sex" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div class="field"><label>Marital Status <i class="required">*</i></label><select name="marital" required><option value="">Select</option><option>Unmarried</option><option>Married</option><option>Other</option></select></div>
 <div class="field"><label>Blood Group</label><select name="blood"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div>
-<div class="field"><label>Date of Birth</label><input name="dob" type="date" required></div>
-<div class="field"><label>Aadhaar Number</label><input name="aadhaar" inputmode="numeric" maxlength="12" required></div>
+<div class="field"><label>Date of Birth <i class="required">*</i></label><input name="dob" type="date" required></div>
+<div class="field"><label>Aadhaar Number <i class="required">*</i></label><input name="aadhaar" id="aadhaarInput" inputmode="numeric" maxlength="12" pattern="\d{12}" placeholder="12-digit Aadhaar number" required><div class="hint" id="aadhaarHint">Enter 12 digits (0/12).</div></div>
 <div class="field"><label>Academic Qualification <i class="required">*</i></label><select name="qualification" id="qualification" required><option value="">Select qualification</option><option value="Madhyamik (10th Pass)">Madhyamik (10th Pass)</option><option value="Higher Secondary (12th Pass)">Higher Secondary (12th Pass)</option><option value="Graduation">Graduation</option></select><div class="hint">Minimum qualification: Madhyamik pass.</div></div>
-<div class="field"><label>Mode of Training</label><select name="mode" required><option value="">Select</option><option>Institutional</option><option>Correspondence</option><option>Online</option><option>Offline</option></select></div>
+<div class="field"><label>Mode of Training <i class="required">*</i></label><select name="mode" required><option value="">Select</option><option>Institutional</option><option>Correspondence</option><option>Online</option><option>Offline</option></select></div>
 <div class="field"><label>Occupation</label><input name="occupation"></div>
 <div class="field"><label>Nationality</label><input name="nationality" value="INDIAN"></div>
 <div class="field"><label>Religion</label><input name="religion"></div>
 <div class="field"><label>Language</label><select name="language"><option>Bengali</option><option>English</option><option>Hindi</option></select></div>
-<div class="field"><label>Personal Contact Number (W)</label><input name="phone" type="tel" required></div>
-<div class="field"><label>Email ID</label><input name="email" type="email"></div>
+<div class="field"><label>Personal Contact Number (W) <i class="required">*</i></label><input name="phone" id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit WhatsApp/mobile number" required><div class="hint" id="phoneHint">Enter valid mobile number.</div></div>
+<div class="field"><label>Email ID</label><input name="email" type="email" autocomplete="email" placeholder="example@email.com"></div>
 </div>
 </section>
-<section class="form-card"><h2>2. Additional Details</h2><p class="hint">Select the candidate's highest completed academic qualification in Candidate Details. Supporting documents are collected separately.</p><h3>Additional details for FORM-F</h3><div class="grid"><div class="field"><label>Special Mark of Identification</label><input name="identification"></div><div class="field"><label>MPD No. (if already allotted)</label><input name="mpd"></div></div></section>
-<section class="form-card"><h2>3. Photograph, Signature &amp; Required Documents</h2><p class="hint">Upload a clear image or PDF of each document. Files are selected on your device; this static form does not upload or store them on a server.</p><div class="grid">
-<div class="field"><label>Candidate Photograph <span class="optional">(Optional)</span></label><input type="file" id="photo" accept="image/*"><div class="hint">Passport-size photograph (image).</div><div class="preview" id="photoPreview"><img alt="Photo preview"></div></div>
-<div class="field"><label>Candidate Signature <span class="optional">(Optional)</span></label><input type="file" id="signature" accept="image/*"><div class="hint">Clear signature image.</div><div class="preview" id="signPreview"><img alt="Signature preview"></div></div>
-<div class="field"><label>Madhyamik Admit Card <span class="optional">(Optional)</span></label><input type="file" id="madhyamikAdmit" accept="image/*,.pdf"><div class="hint">Optional document.</div></div>
-<div class="field" id="madhyamikMarksheetField"><label>Madhyamik Marksheet <span class="optional">(Optional)</span></label><input type="file" id="madhyamikMarksheet" accept="image/*,.pdf"><div class="hint">Optional document.</div></div>
-<div class="field" id="hsMarksheetField"><label>HS Marksheet <span class="optional">(Optional)</span></label><input type="file" id="hsMarksheet" accept="image/*,.pdf"><div class="hint">Optional document.</div></div>
-<div class="field"><label>Aadhaar Card <span class="optional">(Optional)</span></label><input type="file" id="aadhaarCard" accept="image/*,.pdf"><div class="hint">Upload a clear copy. Aadhaar number is also requested above.</div></div>
+
+<section class="form-card" id="sec-2"><h2>2. Additional Details</h2><p class="hint">Select the candidate's highest completed academic qualification in Candidate Details. Supporting documents are collected separately.</p><h3>Additional details for FORM-F</h3><div class="grid"><div class="field"><label>Special Mark of Identification</label><input name="identification"></div><div class="field"><label>MPD No. (if already allotted)</label><input name="mpd"></div></div></section>
+
+<section class="form-card" id="sec-3"><h2>3. Photograph, Signature &amp; Required Documents</h2><p class="hint">Upload a clear image or PDF of each document. Files are selected on your device; this static form does not upload or store them on a server.</p><div class="grid">
+<div class="field"><label>Candidate Photograph <span class="optional">(Optional)</span></label><div class="upload-box" data-box="photo"><input type="file" id="photo" accept="image/*"><div class="file-meta" id="photoMeta"><span></span><button class="file-clear" type="button" data-clear="photo" aria-label="Remove file">×</button></div></div><div class="hint">Passport-size photograph (image).</div><div class="preview" id="photoPreview"><img alt="Photo preview"></div></div>
+<div class="field"><label>Candidate Signature <span class="optional">(Optional)</span></label><div class="upload-box" data-box="signature"><input type="file" id="signature" accept="image/*"><div class="file-meta" id="signatureMeta"><span></span><button class="file-clear" type="button" data-clear="signature" aria-label="Remove file">×</button></div></div><div class="hint">Clear signature image.</div><div class="preview" id="signPreview"><img alt="Signature preview"></div></div>
+<div class="field"><label>Madhyamik Admit Card <span class="optional">(Optional)</span></label><div class="upload-box" data-box="madhyamikAdmit"><input type="file" id="madhyamikAdmit" accept="image/*,.pdf"><div class="file-meta" id="madhyamikAdmitMeta"><span></span><button class="file-clear" type="button" data-clear="madhyamikAdmit" aria-label="Remove file">×</button></div></div><div class="hint">Optional document.</div></div>
+<div class="field" id="madhyamikMarksheetField"><label>Madhyamik Marksheet <span class="optional">(Optional)</span></label><div class="upload-box" data-box="madhyamikMarksheet"><input type="file" id="madhyamikMarksheet" accept="image/*,.pdf"><div class="file-meta" id="madhyamikMarksheetMeta"><span></span><button class="file-clear" type="button" data-clear="madhyamikMarksheet" aria-label="Remove file">×</button></div></div><div class="hint">Optional document.</div></div>
+<div class="field" id="hsMarksheetField"><label>HS Marksheet <span class="optional">(Optional)</span></label><div class="upload-box" data-box="hsMarksheet"><input type="file" id="hsMarksheet" accept="image/*,.pdf"><div class="file-meta" id="hsMarksheetMeta"><span></span><button class="file-clear" type="button" data-clear="hsMarksheet" aria-label="Remove file">×</button></div></div><div class="hint">Optional document.</div></div>
+<div class="field"><label>Aadhaar Card <span class="optional">(Optional)</span></label><div class="upload-box" data-box="aadhaarCard"><input type="file" id="aadhaarCard" accept="image/*,.pdf"><div class="file-meta" id="aadhaarCardMeta"><span></span><button class="file-clear" type="button" data-clear="aadhaarCard" aria-label="Remove file">×</button></div></div><div class="hint">Upload a clear copy. Aadhaar number is also requested above.</div></div>
 </div><div class="notice">After generating the admission PDF, attach the PDF and all selected document files manually in WhatsApp. Files are not sent automatically.</div></section>
-<section class="form-card"><h2>4. Declaration &amp; Refund Policy</h2><div class="checkrow"><input type="checkbox" id="agree" required><span>I have read and agree to all declarations and the Cancellation of Admission &amp; Refund Policy printed in the generated admission PDF. <i class="required">*</i></span></div><div class="field"><label>Place</label><input name="place" required></div><div class="field"><label>Application Date</label><input name="application_date" type="date" required></div><div class="actions"><button class="btn primary" type="submit">Generate Single Admission PDF &amp; Open WhatsApp</button><button class="btn secondary" type="button" id="previewBtn">Preview PDF</button></div><p class="hint">After the PDF is generated, attach the downloaded file in WhatsApp and send it to 6297193609. The website cannot attach files automatically without a server/API.</p></section>
+
+<section class="form-card" id="sec-4"><h2>4. Declaration &amp; Refund Policy</h2><div class="checkrow"><input type="checkbox" id="agree" required><span>I have read and agree to all declarations and the Cancellation of Admission &amp; Refund Policy printed in the generated admission PDF. <i class="required">*</i></span></div><div class="grid"><div class="field"><label>Place <i class="required">*</i></label><input name="place" required></div><div class="field"><label>Application Date <i class="required">*</i></label><input name="application_date" id="applicationDate" type="date" required></div></div><div class="actions"><button class="btn primary" type="submit">Generate Single Admission PDF &amp; Open WhatsApp</button><button class="btn secondary" type="button" id="previewBtn">Preview PDF</button></div><div class="status-banner" id="formStatusBanner" role="status" aria-live="polite"><span id="formStatusText"></span><button type="button" id="closeStatusBtn" aria-label="Dismiss message">×</button></div><p class="hint">After the PDF is generated, attach the downloaded file in WhatsApp and send it to 6297193609. The website cannot attach files automatically without a server/API.</p></section>
 </form>
 <div class="footer-note">Rabindra Institute for Health Training · Kandi, Murshidabad · 6297193609</div>
 </main>
+
 <div id="printArea" class="preview"></div>
+
+<dialog class="preview-dialog" id="previewDialog" aria-label="Admission form PDF preview">
+  <div class="preview-head">
+    <strong>Admission Form Preview (A4)</strong>
+    <div class="preview-head-actions">
+      <button type="button" class="preview-print-btn" id="dialogPrintBtn">Print / Save PDF</button>
+      <button type="button" class="preview-close-btn" id="dialogCloseBtn">Close</button>
+    </div>
+  </div>
+  <div class="preview-body" id="previewDialogBody"></div>
+</dialog>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
-const form=document.getElementById('admissionForm');let photoData='',signData='';
-const qualification=document.getElementById('qualification'),mpMark=document.getElementById('madhyamikMarksheet'),hsMark=document.getElementById('hsMarksheet');
-function updateQualificationFields(){const hs=qualification.value==='Higher Secondary (12th Pass)';mpMark.required=false;hsMark.required=false;document.getElementById('mpMarkRequired').style.display=hs?'none':'inline';document.getElementById('hsMarkRequired').style.display=hs?'inline':'none';document.getElementById('madhyamikMarksheetField').style.opacity=hs?'.65':'1';document.getElementById('hsMarksheetField').style.opacity=hs?'1':'.65'}
-qualification.addEventListener('change',updateQualificationFields);updateQualificationFields();
-function readImage(input,preview,which){input.addEventListener('change',()=>{const file=input.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');input.value='';return}const reader=new FileReader();reader.onload=()=>{if(which==='photo')photoData=reader.result;else signData=reader.result;preview.querySelector('img').src=reader.result;preview.style.display='block'};reader.readAsDataURL(file)})}
-readImage(document.getElementById('photo'),document.getElementById('photoPreview'),'photo');readImage(document.getElementById('signature'),document.getElementById('signPreview'),'sign');
+const form=document.getElementById('admissionForm');
+let photoData='',signData='';
+const DRAFT_KEY='riht_online_admission_draft_v1';
+const qualification=document.getElementById('qualification');
+const mpField=document.getElementById('madhyamikMarksheetField');
+const hsField=document.getElementById('hsMarksheetField');
+const statusBanner=document.getElementById('formStatusBanner');
+const statusText=document.getElementById('formStatusText');
+const appDateInput=document.getElementById('applicationDate');
+const aadhaarInput=document.getElementById('aadhaarInput');
+const aadhaarHint=document.getElementById('aadhaarHint');
+const phoneInput=document.getElementById('phoneInput');
+const phoneHint=document.getElementById('phoneHint');
+
+function showStatus(msg,type){
+  statusText.textContent=msg;
+  statusBanner.className='status-banner is-visible '+(type==='error'?'is-error':'is-success');
+}
+document.getElementById('closeStatusBtn').addEventListener('click',()=>{statusBanner.classList.remove('is-visible')});
+
+function updateQualificationFields(){
+  const hs=qualification.value==='Higher Secondary (12th Pass)'||qualification.value==='Graduation';
+  if(mpField) mpField.style.opacity=hs?'.82':'1';
+  if(hsField) hsField.style.opacity=hs?'1':'.72';
+}
+qualification.addEventListener('change',updateQualificationFields);
+
+function formatBytes(bytes){
+  if(!bytes) return '0 KB';
+  return bytes<1024*1024 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/(1024*1024)).toFixed(1)+' MB';
+}
+
+function bindFileInput(id,isImage,which){
+  const input=document.getElementById(id);
+  const box=document.querySelector('[data-box="'+id+'"]');
+  const meta=document.getElementById(id+'Meta');
+  const clearBtn=document.querySelector('[data-clear="'+id+'"]');
+  const previewEl=which==='photo'?document.getElementById('photoPreview'):which==='sign'?document.getElementById('signPreview'):null;
+
+  function clearFile(){
+    input.value='';
+    if(which==='photo') photoData='';
+    if(which==='sign') signData='';
+    if(previewEl) previewEl.style.display='none';
+    box?.classList.remove('has-file');
+    meta?.classList.remove('is-visible');
+  }
+  clearBtn?.addEventListener('click',clearFile);
+
+  input.addEventListener('change',()=>{
+    const file=input.files[0];
+    if(!file){clearFile();return}
+    if(isImage&&!file.type.startsWith('image/')){
+      showStatus('Please choose an image file for '+id+'.','error');
+      clearFile();
+      return;
+    }
+    box?.classList.add('has-file');
+    if(meta){
+      meta.querySelector('span').textContent=file.name+' ('+formatBytes(file.size)+')';
+      meta.classList.add('is-visible');
+    }
+    if(isImage&&previewEl){
+      const reader=new FileReader();
+      reader.onload=()=>{
+        if(which==='photo') photoData=reader.result; else signData=reader.result;
+        previewEl.querySelector('img').src=reader.result;
+        previewEl.style.display='block';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+}
+
+bindFileInput('photo',true,'photo');
+bindFileInput('signature',true,'sign');
+bindFileInput('madhyamikAdmit',false);
+bindFileInput('madhyamikMarksheet',false);
+bindFileInput('hsMarksheet',false);
+bindFileInput('aadhaarCard',false);
+
+// Live Aadhaar & Phone feedback
+aadhaarInput.addEventListener('input',()=>{
+  const digits=aadhaarInput.value.replace(/\D/g,'').slice(0,12);
+  aadhaarInput.value=digits;
+  aadhaarHint.textContent='Enter 12 digits ('+digits.length+'/12).';
+  aadhaarHint.className='hint'+(digits.length===12?' is-ok':'');
+  aadhaarInput.classList.toggle('is-valid',digits.length===12);
+  if(digits.length===12) aadhaarInput.classList.remove('is-invalid');
+});
+phoneInput.addEventListener('input',()=>{
+  const digits=phoneInput.value.replace(/\D/g,'');
+  const ok=digits.length>=10;
+  phoneHint.textContent=ok?'Valid contact number.':'Enter valid mobile number (at least 10 digits).';
+  phoneHint.className='hint'+(ok?' is-ok':'');
+  phoneInput.classList.toggle('is-valid',ok);
+  if(ok) phoneInput.classList.remove('is-invalid');
+});
+
+// Progress tracker & auto-save draft
+const requiredFields=[...form.querySelectorAll('[required]')];
+const progressPct=document.getElementById('progressPct');
+const progressText=document.getElementById('progressText');
+const progressFill=document.getElementById('progressFill');
+const draftBadge=document.getElementById('draftBadge');
+let draftTimer=null;
+
+function updateProgress(){
+  let done=0;
+  requiredFields.forEach(el=>{
+    if(el.type==='checkbox'){ if(el.checked) done++; }
+    else if(el.id==='aadhaarInput'){ if(/^\d{12}$/.test(el.value.trim())) done++; }
+    else if(el.value.trim()!=='') done++;
+  });
+  const total=requiredFields.length;
+  const pct=total?Math.round((done/total)*100):0;
+  progressPct.textContent=pct+'%';
+  progressText.textContent=done+' of '+total+' required fields filled';
+  progressFill.style.width=pct+'%';
+}
+
+function saveDraft(){
+  const data={};
+  [...form.elements].forEach(el=>{
+    if(!el.name&&el.id!=='agree') return;
+    if(el.type==='file') return;
+    const key=el.name||el.id;
+    data[key]=el.type==='checkbox'?el.checked:el.value;
+  });
+  try{
+    localStorage.setItem(DRAFT_KEY,JSON.stringify(data));
+    draftBadge.classList.add('is-visible');
+    clearTimeout(draftTimer);
+    draftTimer=setTimeout(()=>draftBadge.classList.remove('is-visible'),1800);
+  }catch(_){}
+}
+
+function loadDraft(){
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(raw){
+      const data=JSON.parse(raw);
+      Object.entries(data).forEach(([k,v])=>{
+        const el=form.elements.namedItem(k)||document.getElementById(k);
+        if(!el||el.type==='file') return;
+        if(el.type==='checkbox') el.checked=Boolean(v);
+        else el.value=v;
+      });
+    }
+  }catch(_){}
+  if(!appDateInput.value){
+    const d=new Date();
+    const localDate=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+    appDateInput.value=localDate;
+  }
+  updateQualificationFields();
+  aadhaarInput.dispatchEvent(new Event('input'));
+  if(phoneInput.value) phoneInput.dispatchEvent(new Event('input'));
+  updateProgress();
+}
+
+form.addEventListener('input',e=>{
+  if(e.target.classList) e.target.classList.remove('is-invalid');
+  updateProgress();
+  saveDraft();
+});
+form.addEventListener('change',e=>{
+  if(e.target.classList) e.target.classList.remove('is-invalid');
+  updateProgress();
+  saveDraft();
+});
+
+document.getElementById('resetDraftBtn').addEventListener('click',()=>{
+  try{localStorage.removeItem(DRAFT_KEY)}catch(_){}
+  form.reset();
+  document.querySelectorAll('.file-clear').forEach(b=>b.click());
+  document.querySelectorAll('.is-invalid,.is-valid').forEach(el=>el.classList.remove('is-invalid','is-valid'));
+  const d=new Date();
+  appDateInput.value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  updateQualificationFields();
+  updateProgress();
+  showStatus('Form cleared.','success');
+});
+
+// Active step pill highlight on scroll
+const stepPills=[...document.querySelectorAll('.step-pill')];
+const sections=stepPills.map(p=>document.querySelector(p.getAttribute('href'))).filter(Boolean);
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+170;
+  let active='';
+  sections.forEach(s=>{if(s.offsetTop<=y) active='#'+s.id});
+  if(active) stepPills.forEach(p=>p.classList.toggle('is-active',p.getAttribute('href')===active));
+},{passive:true});
+
+function validateForm(){
+  let firstInvalid=null;
+  requiredFields.forEach(el=>{
+    const invalid=el.type==='checkbox'?!el.checked:!el.checkValidity();
+    el.classList.toggle('is-invalid',invalid);
+    if(invalid&&!firstInvalid) firstInvalid=el;
+  });
+  if(firstInvalid){
+    firstInvalid.scrollIntoView({behavior:'smooth',block:'center'});
+    firstInvalid.focus({preventScroll:true});
+    showStatus('Please complete all required fields highlighted in red.','error');
+    return false;
+  }
+  return true;
+}
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function val(n){return form.elements.namedItem(n)?.value||''}
 function row(label,value){return '<div class="docrow"><b>'+esc(label)+'</b><span>'+esc(value||'—')+'</span></div>'}
@@ -136,13 +462,55 @@ const undertakings=[
 
 function makeDocs(){
 const photo=photoData?'<img class="photo" src="'+photoData+'" alt="Candidate passport photograph">':'';
-const sign=signData?'<img class="photo" src="'+signData+'">':'';
+const sign=signData?'<img class="photo" src="'+signData+'" alt="Candidate signature">':'';
 const address=val('address');
 const uploadedNames=[['Photograph',document.getElementById('photo').files[0]?.name],['Signature',document.getElementById('signature').files[0]?.name],['Madhyamik Admit Card',document.getElementById('madhyamikAdmit').files[0]?.name],['Madhyamik Marksheet',document.getElementById('madhyamikMarksheet').files[0]?.name],['HS Marksheet',document.getElementById('hsMarksheet').files[0]?.name],['Aadhaar Card',document.getElementById('aadhaarCard').files[0]?.name]].filter(x=>x[1]);
-let out='<section class="doc"><h1>RABINDRA INSTITUTE FOR HEALTH TRAINING</h1><h2>ADMISSION &amp; REGISTRATION FORM</h2><p class="center">Centre - 67 | Register under MSME, NITI AAYOG &amp; NCS Govt. of India, ISO 9001: 2015 Certified Training Centre</p><p class="center">Authorised Centre of INDIAN RURAL MEDICAL ASSOCIATION</p><p class="center">226 B.B. Ganguly Street, Kolkata - 700 012</p><p class="center">Under the Guideline Policy of W.H.O, Unicef and Govt. of India</p><p><b>Session:</b> '+esc(val('session'))+' '+esc(val('year'))+' &nbsp; <b>Course:</b> '+esc(val('course'))+' &nbsp; <b>Centre No.:</b> 067</p><h3>Candidate Details</h3>'+row('1. Name of the Candidate',val('name'))+row("2. Father's/Husband's Name",val('guardian'))+row('3. Address',address)+row('4. Sex',val('sex'))+row('5. Marital Status',val('marital'))+row('6. Blood Group',val('blood'))+row('7. Date of Birth',val('dob'))+row('8. AADHAAR No',val('aadhaar'))+row('9. Academic Qualification',val('qualification'))+row('10. Mode of Training',val('mode'))+row('11. Occupation',val('occupation'))+row('12. Nationality',val('nationality'))+row('13. Religion',val('religion'))+row('14. Language',val('language'))+row('16. Personal Contact number (W)',val('phone'))+row('17. Email id',val('email'))+'<div class="candidate-photo">'+photo+'<span>Candidate Photograph</span></div><h3>FORM-F Additional Information</h3>'+row('Special mark of Identification',val('identification'))+row('MPD No. (if already allotted)',val('mpd'))+'<h3>Documents Selected on This Device</h3><p>'+uploadedNames.map(x=>esc(x[0])+': '+esc(x[1])).join('<br>')+'</p><h3>DECLARATION</h3>'+declarations.map((x,i)=>'<p class="declaration">'+(i+1)+'. '+esc(x)+'</p>').join('')+'<h3>Cancellation of Admission &amp; Refund Policy</h3><p class="declaration">Fee once paid not refundable or adjustable under any circumstances in the future. Your admission will be canceled: if the admission form is incomplete; if the fee paid is short; if the supporting documents are not complete; if false documents have been submitted; if required educational qualifications are not fulfilled; if incorrect information is given, I have read and understood the rules and regulations.</p><h3>LETTER OF UNDERTAKING | FORM-B</h3><p><b>TO WHOM IT MAY CONCERN</b><br>Dated: '+esc(val('application_date'))+'<br><b>Re: CMS-ED/Training of IRMA, Kolkata</b></p><p class="declaration">I have read and understood the Rules, Regulations, and Directives of the Indian Rural Medical Association (IRMA) and I promise to obey and abide by all of them at the time of training and after completion of the training at the time of offering service to the people.</p>'+undertakings.map((x,i)=>'<p class="declaration">'+(i+1)+'. '+esc(x)+'</p>').join('')+'<p>I remain yours faithfully.</p><p>Place: '+esc(val('place'))+' &nbsp; Date: '+esc(val('application_date'))+'</p><p>MPD NO.: '+esc(val('mpd'))+' &nbsp; Centre No. - 067.</p><div class="signature"><div class="signature-cell candidate-signature">'+sign+'<div class="sigline">Signature of Candidate / Student</div></div><div class="signature-cell organiser-signature"><div class="sigline">Signature of Centre Organiser With Office Seal<br>Date</div></div></div><p class="declaration">For office use: MPD No. ____________________ Date: ____________________</p></section>';
-return out
+return '<section class="doc"><h1>RABINDRA INSTITUTE FOR HEALTH TRAINING</h1><h2>ADMISSION &amp; REGISTRATION FORM</h2><p class="center">Centre - 67 | Register under MSME, NITI AAYOG &amp; NCS Govt. of India, ISO 9001: 2015 Certified Training Centre</p><p class="center">Authorised Centre of INDIAN RURAL MEDICAL ASSOCIATION</p><p class="center">226 B.B. Ganguly Street, Kolkata - 700 012</p><p class="center">Under the Guideline Policy of W.H.O, Unicef and Govt. of India</p><p><b>Session:</b> '+esc(val('session'))+' '+esc(val('year'))+' &nbsp; <b>Course:</b> '+esc(val('course'))+' &nbsp; <b>Centre No.:</b> 067</p><h3>Candidate Details</h3>'+row('1. Name of the Candidate',val('name'))+row("2. Father's/Husband's Name",val('guardian'))+row('3. Address',address)+row('4. Sex',val('sex'))+row('5. Marital Status',val('marital'))+row('6. Blood Group',val('blood'))+row('7. Date of Birth',val('dob'))+row('8. AADHAAR No',val('aadhaar'))+row('9. Academic Qualification',val('qualification'))+row('10. Mode of Training',val('mode'))+row('11. Occupation',val('occupation'))+row('12. Nationality',val('nationality'))+row('13. Religion',val('religion'))+row('14. Language',val('language'))+row('16. Personal Contact number (W)',val('phone'))+row('17. Email id',val('email'))+'<div class="candidate-photo">'+photo+'<span>Candidate Photograph</span></div><h3>FORM-F Additional Information</h3>'+row('Special mark of Identification',val('identification'))+row('MPD No. (if already allotted)',val('mpd'))+'<h3>Documents Selected on This Device</h3><p>'+(uploadedNames.length?uploadedNames.map(x=>esc(x[0])+': '+esc(x[1])).join('<br>'):'None selected')+'</p><h3>DECLARATION</h3>'+declarations.map((x,i)=>'<p class="declaration">'+(i+1)+'. '+esc(x)+'</p>').join('')+'<h3>Cancellation of Admission &amp; Refund Policy</h3><p class="declaration">Fee once paid not refundable or adjustable under any circumstances in the future. Your admission will be canceled: if the admission form is incomplete; if the fee paid is short; if the supporting documents are not complete; if false documents have been submitted; if required educational qualifications are not fulfilled; if incorrect information is given, I have read and understood the rules and regulations.</p><h3>LETTER OF UNDERTAKING | FORM-B</h3><p><b>TO WHOM IT MAY CONCERN</b><br>Dated: '+esc(val('application_date'))+'<br><b>Re: CMS-ED/Training of IRMA, Kolkata</b></p><p class="declaration">I have read and understood the Rules, Regulations, and Directives of the Indian Rural Medical Association (IRMA) and I promise to obey and abide by all of them at the time of training and after completion of the training at the time of offering service to the people.</p>'+undertakings.map((x,i)=>'<p class="declaration">'+(i+1)+'. '+esc(x)+'</p>').join('')+'<p>I remain yours faithfully.</p><p>Place: '+esc(val('place'))+' &nbsp; Date: '+esc(val('application_date'))+'</p><p>MPD NO.: '+esc(val('mpd'))+' &nbsp; Centre No. - 067.</p><div class="signature"><div class="signature-cell candidate-signature">'+sign+'<div class="sigline">Signature of Candidate / Student</div></div><div class="signature-cell organiser-signature"><div class="sigline">Signature of Centre Organiser With Office Seal<br>Date</div></div></div><p class="declaration">For office use: MPD No. ____________________ Date: ____________________</p></section>';
 }
-function preview(){const area=document.getElementById('printArea');area.innerHTML=makeDocs();area.style.display='block';return area}
-document.getElementById('previewBtn').addEventListener('click',()=>{if(!form.reportValidity())return;preview();window.print()});
-form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;if(!document.getElementById('agree').checked)return;const area=preview();const btn=form.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Preparing PDF…';try{if(!window.html2pdf)throw new Error('PDF library could not load. Please use Preview PDF and Save as PDF.');const filename='RIHT-Admission-'+(val('name').trim().replace(/[^a-z0-9]+/gi,'-')||'Student')+'.pdf';await html2pdf().set({margin:0,filename,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(area).save();window.open('https://wa.me/916297193609?text='+encodeURIComponent('Hello Rabindra Institute for Health Training, I have completed my online admission form for '+val('name')+'. I am attaching my admission PDF and the required documents.'),'_blank','noopener');alert('PDF downloaded. Please attach the PDF and all selected document files in WhatsApp and send them to the institute.');}catch(err){alert('PDF could not be generated automatically. Please select Preview PDF and choose Save as PDF.');console.error(err)}finally{btn.disabled=false;btn.textContent='Generate Single Admission PDF & Open WhatsApp'}});
+
+function renderPrintArea(){
+  const area=document.getElementById('printArea');
+  area.innerHTML=makeDocs();
+  return area;
+}
+
+const previewDialog=document.getElementById('previewDialog');
+const previewDialogBody=document.getElementById('previewDialogBody');
+document.getElementById('previewBtn').addEventListener('click',()=>{
+  if(!validateForm()) return;
+  const html=makeDocs();
+  document.getElementById('printArea').innerHTML=html;
+  previewDialogBody.innerHTML=html;
+  if(previewDialog.showModal) previewDialog.showModal();
+  else window.print();
+});
+document.getElementById('dialogCloseBtn').addEventListener('click',()=>previewDialog.close());
+document.getElementById('dialogPrintBtn').addEventListener('click',()=>{previewDialog.close();window.print()});
+previewDialog.addEventListener('click',e=>{if(e.target===previewDialog) previewDialog.close()});
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!validateForm()) return;
+  const area=renderPrintArea();
+  area.style.display='block';
+  const btn=form.querySelector('[type=submit]');
+  btn.disabled=true;
+  btn.textContent='Preparing PDF…';
+  try{
+    if(!window.html2pdf) throw new Error('PDF library unavailable');
+    const filename='RIHT-Admission-'+(val('name').trim().replace(/[^a-z0-9]+/gi,'-')||'Student')+'.pdf';
+    await html2pdf().set({margin:0,filename,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(area).save();
+    window.open('https://wa.me/916297193609?text='+encodeURIComponent('Hello Rabindra Institute for Health Training, I have completed my online admission form for '+val('name')+'. I am attaching my admission PDF and the required documents.'),'_blank','noopener');
+    showStatus('PDF downloaded. Please attach the PDF and selected document files in WhatsApp and send them to 6297193609.','success');
+  }catch(err){
+    showStatus('Automatic PDF download could not run. Please tap "Preview PDF" and choose Print / Save as PDF.','error');
+    console.error(err);
+  }finally{
+    area.style.display='none';
+    btn.disabled=false;
+    btn.textContent='Generate Single Admission PDF & Open WhatsApp';
+  }
+});
+
+loadDraft();
 </script></body></html>

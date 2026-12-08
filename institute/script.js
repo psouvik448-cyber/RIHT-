@@ -112,14 +112,21 @@ function renderFilters() {
   `).join("");
 }
 
-function renderCourses() {
-  const term = searchInput.value.trim().toLowerCase();
-  const matchingCourses = courses.filter((course) => {
+const searchClearButton = document.querySelector("#course-search-clear");
+
+function getMatchingCourses() {
+  const term = (searchInput?.value || "").trim().toLowerCase();
+  return courses.filter((course) => {
     const matchesFilter = activeFilter === "All" || course.group === activeFilter;
     const matchesSearch = !term || `${course.name} ${course.group} ${course.duration} ${course.eligibility}`.toLowerCase().includes(term);
     return matchesFilter && matchesSearch;
   });
+}
+
+function renderCourses() {
+  const matchingCourses = getMatchingCourses();
   const coursesToRender = matchingCourses.slice(0, visibleLimit);
+  if (searchClearButton) searchClearButton.hidden = !(searchInput?.value || "").trim();
 
   resultCount.textContent = matchingCourses.length > visibleLimit
     ? `Showing ${coursesToRender.length} of ${matchingCourses.length} courses`
@@ -131,8 +138,8 @@ function renderCourses() {
     return;
   }
 
-  grid.innerHTML = coursesToRender.map((course) => `
-    <article class="course-card">
+  grid.innerHTML = coursesToRender.map((course, idx) => `
+    <article class="course-card course-card-enter" style="--stagger:${Math.min(idx % 6, 5) * 45}ms">
       <p class="group">${escapeHtml(course.group)}</p>
       <h3>${escapeHtml(course.name)}</h3>
       <div class="course-meta">
@@ -144,9 +151,13 @@ function renderCourses() {
   `).join("");
 
   if (moreCoursesButton) {
-    moreCoursesButton.hidden = matchingCourses.length <= visibleLimit;
-    moreCoursesButton.textContent = `Show More Courses (${matchingCourses.length - visibleLimit} more) ↓`;
-    moreCoursesButton.setAttribute("aria-expanded", "false");
+    const hasMore = matchingCourses.length > visibleLimit;
+    const canCollapse = matchingCourses.length > coursePageSize && !hasMore;
+    moreCoursesButton.hidden = !hasMore && !canCollapse;
+    moreCoursesButton.textContent = hasMore
+      ? `Show More Courses (${matchingCourses.length - visibleLimit} more) ↓`
+      : "Show Less Courses ↑";
+    moreCoursesButton.setAttribute("aria-expanded", String(!hasMore));
   }
 }
 
@@ -163,13 +174,15 @@ searchInput?.addEventListener("input", () => {
   visibleLimit = coursePageSize;
   renderCourses();
 });
+searchClearButton?.addEventListener("click", () => {
+  if (!searchInput) return;
+  searchInput.value = "";
+  visibleLimit = coursePageSize;
+  renderCourses();
+  searchInput.focus();
+});
 moreCoursesButton?.addEventListener("click", () => {
-  const term = searchInput.value.trim().toLowerCase();
-  const matchingCount = courses.filter((course) => {
-    const matchesFilter = activeFilter === "All" || course.group === activeFilter;
-    const matchesSearch = !term || `${course.name} ${course.group} ${course.duration} ${course.eligibility}`.toLowerCase().includes(term);
-    return matchesFilter && matchesSearch;
-  }).length;
+  const matchingCount = getMatchingCourses().length;
   visibleLimit = visibleLimit >= matchingCount ? coursePageSize : Math.min(visibleLimit + coursePageSize, matchingCount);
   renderCourses();
 });
@@ -177,6 +190,11 @@ if (filterBar && grid && searchInput && resultCount) { renderFilters(); renderCo
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector("#site-nav");
+const closeMobileMenu = () => {
+  nav?.classList.remove("open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+  document.body.classList.remove("menu-open");
+};
 menuToggle?.addEventListener("click", () => {
   const isOpen = nav?.classList.toggle("open") ?? false;
   menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -184,12 +202,14 @@ menuToggle?.addEventListener("click", () => {
 });
 nav?.addEventListener("click", (event) => {
   if (!event.target.closest("a")) return;
-  nav.classList.remove("open");
-  menuToggle?.setAttribute("aria-expanded", "false");
-  document.body.classList.remove("menu-open");
+  closeMobileMenu();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && nav?.classList.contains("open")) closeMobileMenu();
 });
 
 const enquiryForm = document.querySelector("#enquiry-form");
+const enquiryStatus = document.querySelector("#enquiry-status");
 enquiryForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(enquiryForm);
@@ -203,22 +223,55 @@ enquiryForm?.addEventListener("submit", (event) => {
     `Message: ${data.get("message") || "Not Provided"}`
   ].join("\n");
   window.open(`https://wa.me/916297193609?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  if (enquiryStatus) {
+    enquiryStatus.textContent = "WhatsApp enquiry opened. Please tap Send in WhatsApp to complete.";
+    enquiryStatus.hidden = false;
+  }
 });
 
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
 const lightboxClose = document.querySelector("#lightbox-close");
+const lightboxPrev = document.querySelector("#lightbox-prev");
+const lightboxNext = document.querySelector("#lightbox-next");
+const lightboxCounter = document.querySelector("#lightbox-counter");
+const galleryItems = [...document.querySelectorAll("#gallery-grid [data-image]")];
+let lightboxIndex = 0;
+
+const showLightboxIndex = (index) => {
+  if (!galleryItems.length || !lightboxImage) return;
+  lightboxIndex = (index + galleryItems.length) % galleryItems.length;
+  const item = galleryItems[lightboxIndex];
+  lightboxImage.src = item.dataset.image;
+  lightboxImage.alt = item.querySelector("img")?.alt || "Expanded gallery image";
+  if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${galleryItems.length}`;
+};
+
 document.querySelector("#gallery-grid")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-image]");
-  if (!button || !lightbox || !lightboxImage) return;
-  lightboxImage.src = button.dataset.image;
-  lightboxImage.alt = button.querySelector("img").alt;
+  if (!button || !lightbox) return;
+  const idx = galleryItems.indexOf(button);
+  showLightboxIndex(idx >= 0 ? idx : 0);
   lightbox.showModal();
 });
+lightboxPrev?.addEventListener("click", () => showLightboxIndex(lightboxIndex - 1));
+lightboxNext?.addEventListener("click", () => showLightboxIndex(lightboxIndex + 1));
 lightboxClose?.addEventListener("click", () => lightbox?.close());
 lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
+document.addEventListener("keydown", (event) => {
+  if (!lightbox?.open) return;
+  if (event.key === "ArrowLeft") showLightboxIndex(lightboxIndex - 1);
+  if (event.key === "ArrowRight") showLightboxIndex(lightboxIndex + 1);
+});
+
+let lightboxTouchX = 0;
+lightbox?.addEventListener("touchstart", (e) => { lightboxTouchX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
+lightbox?.addEventListener("touchend", (e) => {
+  const dx = (e.changedTouches[0]?.clientX || 0) - lightboxTouchX;
+  if (Math.abs(dx) > 45) showLightboxIndex(lightboxIndex + (dx < 0 ? 1 : -1));
+}, { passive: true });
 
 
 // Premium scroll reveals and subtle 3D card interaction
@@ -229,15 +282,44 @@ const canTilt=window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!
 if(canTilt){document.querySelectorAll('.course-card,.statement-card,.affiliation-grid article').forEach(card=>{card.addEventListener('pointermove',event=>{const rect=card.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width;const y=(event.clientY-rect.top)/rect.height;const rotateY=(x-.5)*7;const rotateX=(.5-y)*7;card.style.transform='perspective(900px) rotateX('+rotateX+'deg) rotateY('+rotateY+'deg) translateY(-5px)'});card.addEventListener('pointerleave',()=>{card.style.transform=''})})}
 
 
-// Premium loading state and header depth
-const siteLoader=document.querySelector('#site-loader');
-window.addEventListener('load',()=>{window.setTimeout(()=>siteLoader?.classList.add('is-hidden'),250)});
-const siteHeader=document.querySelector('.site-header');
-const updateHeaderDepth=()=>siteHeader?.classList.toggle('scrolled',window.scrollY>24);
-updateHeaderDepth();window.addEventListener('scroll',updateHeaderDepth,{passive:true});
+// Premium loading state, scroll progress, back-to-top, and active nav ScrollSpy
+const siteLoader = document.querySelector('#site-loader');
+window.addEventListener('load', () => { window.setTimeout(() => siteLoader?.classList.add('is-hidden'), 220); });
+const siteHeader = document.querySelector('.site-header');
+const scrollProgress = document.querySelector('#scroll-progress');
+const backToTopBtn = document.querySelector('#back-to-top');
+const sectionNavLinks = [...document.querySelectorAll('#site-nav a[href^="#"]')];
+const observedSections = sectionNavLinks
+  .map((link) => document.querySelector(link.getAttribute('href')))
+  .filter(Boolean);
+
+const updateScrollUI = () => {
+  const y = window.scrollY;
+  siteHeader?.classList.toggle('scrolled', y > 24);
+  if (backToTopBtn) backToTopBtn.hidden = y < 480;
+  if (scrollProgress) {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
+    scrollProgress.style.transform = `scaleX(${pct / 100})`;
+  }
+  if (observedSections.length) {
+    let activeId = '';
+    const offset = y + 140;
+    observedSections.forEach((sec) => {
+      if (sec.offsetTop <= offset) activeId = `#${sec.id}`;
+    });
+    sectionNavLinks.forEach((link) => {
+      link.classList.toggle('is-active', link.getAttribute('href') === activeId);
+    });
+  }
+};
+updateScrollUI();
+window.addEventListener('scroll', updateScrollUI, { passive: true });
+backToTopBtn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 
-// Hero image slideshow — reliable on desktop and mobile
+// Hero image slideshow — clickable dots + touch swipe + auto-advance
+const heroEl = document.querySelector(".hero");
 const heroSlides = [...document.querySelectorAll(".hero-slide")];
 const heroDots = [...document.querySelectorAll(".hero-dot")];
 let heroIndex = 0;
@@ -260,6 +342,23 @@ const startHeroSlideshow = () => {
     showHeroSlide(heroIndex + 1);
   }, 4500);
 };
+
+heroDots.forEach((dot, i) => {
+  dot.setAttribute("role", "button");
+  dot.setAttribute("tabindex", "0");
+  dot.setAttribute("aria-label", `Show slide ${i + 1}`);
+  dot.addEventListener("click", () => { showHeroSlide(i); startHeroSlideshow(); });
+  dot.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showHeroSlide(i); startHeroSlideshow(); }
+  });
+});
+
+let heroTouchX = 0;
+heroEl?.addEventListener("touchstart", (e) => { heroTouchX = e.changedTouches[0]?.clientX || 0; }, { passive: true });
+heroEl?.addEventListener("touchend", (e) => {
+  const dx = (e.changedTouches[0]?.clientX || 0) - heroTouchX;
+  if (Math.abs(dx) > 48) { showHeroSlide(heroIndex + (dx < 0 ? 1 : -1)); startHeroSlideshow(); }
+}, { passive: true });
 
 showHeroSlide(0);
 startHeroSlideshow();
