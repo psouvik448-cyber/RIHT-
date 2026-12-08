@@ -236,7 +236,7 @@ const lightboxPrev = document.querySelector("#lightbox-prev");
 const lightboxNext = document.querySelector("#lightbox-next");
 const lightboxCounter = document.querySelector("#lightbox-counter");
 const galleryItems = [...document.querySelectorAll("#gallery-grid [data-image]")];
-const certItems = [...document.querySelectorAll("#cert-grid [data-cert-image]")];
+const certItems = [...document.querySelectorAll("#aff-row [data-cert-image]")];
 let activeLightboxList = galleryItems;
 let lightboxIndex = 0;
 
@@ -260,7 +260,8 @@ document.querySelector("#gallery-grid")?.addEventListener("click", (event) => {
   lightbox.showModal();
 });
 
-document.querySelector("#cert-grid")?.addEventListener("click", (event) => {
+const affRow = document.querySelector("#aff-row");
+affRow?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-cert-image]");
   if (!button || !lightbox) return;
   activeLightboxList = certItems;
@@ -268,15 +269,11 @@ document.querySelector("#cert-grid")?.addEventListener("click", (event) => {
   showLightboxIndex(idx >= 0 ? idx : 0);
   lightbox.showModal();
 });
-
-document.querySelector(".affiliation-grid")?.addEventListener("click", (event) => {
-  const button = event.target.closest(".aff-cert-btn[data-cert-image]");
-  if (!button || !lightbox) return;
-  activeLightboxList = certItems;
-  const targetSrc = button.dataset.certImage;
-  const idx = certItems.findIndex((c) => c.dataset.certImage === targetSrc);
-  showLightboxIndex(idx >= 0 ? idx : 0);
-  lightbox.showModal();
+document.querySelector("#affPrevBtn")?.addEventListener("click", () => {
+  affRow?.scrollBy({ left: -280, behavior: "smooth" });
+});
+document.querySelector("#affNextBtn")?.addEventListener("click", () => {
+  affRow?.scrollBy({ left: 280, behavior: "smooth" });
 });
 
 lightboxPrev?.addEventListener("click", () => showLightboxIndex(lightboxIndex - 1));

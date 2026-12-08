@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261208-certs">
+  <link rel="stylesheet" href="styles.css?v=20261208-certs2">
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
@@ -199,66 +199,88 @@
           <p class="eyebrow dark">INSTITUTE AFFILIATIONS</p>
           <h2 id="affiliations-title">Affiliations, associations and certification support</h2>
         </div>
-        <div class="affiliation-grid">
-          <article><span>01</span><h3>Indian Rural Medical Association</h3><p>IRMA</p><button class="aff-cert-btn" type="button" data-cert-image="assets/certificates/irma-authorisation.jpg" data-cert-title="Indian Rural Medical Association (IRMA) — Centre #62 &amp; #67 Authorisation">View Certificate →</button></article>
-          <article><span>02</span><h3>Bharat Sevak Samaj</h3><p>BSS</p><button class="aff-cert-btn" type="button" data-cert-image="assets/certificates/bss-authorisation.jpg" data-cert-title="Bharat Sevak Samaj (BSS) — Authorised Training Centre WB/40078">View Certificate →</button></article>
-          <article><span>03</span><h3>Sikkim Skill University</h3><p>SSU</p><button class="aff-cert-btn" type="button" data-cert-image="assets/certificates/ssu-representation.jpg" data-cert-title="Sikkim Skill University (SSU) — Certificate of Representation SSU242636">View Certificate →</button></article>
-          <article><span>04</span><h3>Board of Open Schooling &amp; Skill Education, Sikkim</h3><p>BOSSE</p><button class="aff-cert-btn" type="button" data-cert-image="assets/certificates/bosse-authorisation.jpg" data-cert-title="BOSSE Sikkim — Admission Counselor Authorization C-1132">View Certificate →</button></article>
-          <article><span>05</span><h3>National Institute of Open Schooling</h3><p>NIOS</p></article>
-          <article><span>06</span><h3>Gramin Skill Development Mission</h3><p>GSDM</p><button class="aff-cert-btn" type="button" data-cert-image="assets/certificates/gsdm-msu-approval.jpg" data-cert-title="Gramin Skill Development Mission (GSDM) &amp; Medhavi Skills University — Approval TC353805">View Certificate →</button></article>
-          <article><span>07</span><h3>Medhavi Skills University</h3><p>MSU</p><button class="aff-cert-btn" type="button" data-cert-image="assets/certificates/gsdm-msu-approval.jpg" data-cert-title="Medhavi Skills University &amp; GSDM — Approved Training Partner TC353805">View Certificate →</button></article>
+        <div class="aff-toolbar">
+          <p class="aff-swipe-hint">← Swipe / Scroll side by side · Tap any certificate to zoom →</p>
+          <div class="aff-nav-btns">
+            <button class="aff-scroll-btn" id="affPrevBtn" type="button" aria-label="Scroll affiliations left">‹</button>
+            <button class="aff-scroll-btn" id="affNextBtn" type="button" aria-label="Scroll affiliations right">›</button>
+          </div>
+        </div>
+        <div class="aff-row" id="aff-row" aria-label="Affiliations and official certificates">
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/irma-authorisation.jpg" data-cert-title="Indian Rural Medical Association (IRMA) — Centre #62 &amp; #67 Authorisation">
+            <div class="aff-card-top"><span>01</span><small>IRMA</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/irma-authorisation.jpg" alt="IRMA Centre #62 and #67 Authorisation" loading="lazy"></div>
+            <h3>Indian Rural Medical Association</h3>
+            <p class="aff-code">Centre #62 &amp; #67 · View Certificate →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/bss-authorisation.jpg" data-cert-title="Bharat Sevak Samaj (BSS) — Authorised Training Centre WB/40078">
+            <div class="aff-card-top"><span>02</span><small>BSS</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/bss-authorisation.jpg" alt="Bharat Sevak Samaj Authorised Training Centre WB/40078" loading="lazy"></div>
+            <h3>Bharat Sevak Samaj</h3>
+            <p class="aff-code">No: WB/40078 · View Certificate →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/ssu-representation.jpg" data-cert-title="Sikkim Skill University (SSU) — Certificate of Representation SSU242636">
+            <div class="aff-card-top"><span>03</span><small>SSU</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/ssu-representation.jpg" alt="Sikkim Skill University Certificate SSU242636" loading="lazy"></div>
+            <h3>Sikkim Skill University</h3>
+            <p class="aff-code">APP: SSU242636 · View Certificate →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/bosse-authorisation.jpg" data-cert-title="BOSSE Sikkim — Admission Counselor Authorization C-1132">
+            <div class="aff-card-top"><span>04</span><small>BOSSE</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/bosse-authorisation.jpg" alt="BOSSE Sikkim Authorization C-1132" loading="lazy"></div>
+            <h3>Board of Open Schooling &amp; Skill Education, Sikkim</h3>
+            <p class="aff-code">Ref: C-1132 · View Certificate →</p>
+          </button>
+          <article class="aff-card aff-card-static">
+            <div class="aff-card-top"><span>05</span><small>NIOS</small></div>
+            <div class="aff-thumb aff-thumb-badge"><strong>NIOS</strong><span>Open Schooling Support</span></div>
+            <h3>National Institute of Open Schooling</h3>
+            <p class="aff-code">Academic &amp; Open Schooling Guidance</p>
+          </article>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/gsdm-msu-approval.jpg" data-cert-title="Gramin Skill Development Mission (GSDM) &amp; Medhavi Skills University — Approval TC353805">
+            <div class="aff-card-top"><span>06</span><small>GSDM</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/gsdm-msu-approval.jpg" alt="GSDM Certificate of Approval TC353805" loading="lazy"></div>
+            <h3>Gramin Skill Development Mission</h3>
+            <p class="aff-code">Code: TC353805 · View Certificate →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/gsdm-msu-approval.jpg" data-cert-title="Medhavi Skills University &amp; GSDM — Approved Training Partner TC353805">
+            <div class="aff-card-top"><span>07</span><small>MSU</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/gsdm-msu-approval.jpg" alt="Medhavi Skills University Approved Partner TC353805" loading="lazy"></div>
+            <h3>Medhavi Skills University</h3>
+            <p class="aff-code">Partner TC353805 · View Certificate →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/mca-incorporation.jpg" data-cert-title="Ministry of Corporate Affairs (Govt. of India) — Certificate of Incorporation (CIN: U85500WR2026NPL294791)">
+            <div class="aff-card-top"><span>08</span><small>Govt. of India · MCA</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/mca-incorporation.jpg" alt="MCA Certificate of Incorporation U85500WR2026NPL294791" loading="lazy"></div>
+            <h3>MCA Section 8 Incorporation</h3>
+            <p class="aff-code">CIN: U85500WR2026NPL294791 →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/niti-aayog-darpan.jpg" data-cert-title="NITI Aayog NGO Darpan — Certificate of Enrollment (ID: WB/2026/1127001)">
+            <div class="aff-card-top"><span>09</span><small>NITI Aayog</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/niti-aayog-darpan.jpg" alt="NITI Aayog NGO Darpan Enrollment WB/2026/1127001" loading="lazy"></div>
+            <h3>NITI Aayog NGO Darpan</h3>
+            <p class="aff-code">ID: WB/2026/1127001 · View →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/iso-9001-2015.jpg" data-cert-title="ISO 9001:2015 Certificate of Registration — Paramedical Training Centre (TSNUK99628)">
+            <div class="aff-card-top"><span>10</span><small>ISO 9001:2015</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/iso-9001-2015.jpg" alt="ISO 9001:2015 Certificate TSNUK99628" loading="lazy"></div>
+            <h3>ISO 9001:2015 Certified Centre</h3>
+            <p class="aff-code">Cert No: TSNUK99628 · View →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/trade-registration-form11.jpg" data-cert-title="West Bengal Gram Panchayat Form 11 — Trade Registration Certificate (Reg No: 1617)">
+            <div class="aff-card-top"><span>11</span><small>WB Form 11</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/trade-registration-form11.jpg" alt="West Bengal Trade Registration Certificate No 1617" loading="lazy"></div>
+            <h3>Trade Registration (Form 11)</h3>
+            <p class="aff-code">Reg No: 1617 · View →</p>
+          </button>
+          <button class="aff-card" type="button" data-cert-image="assets/certificates/irma-memorial-award.jpg" data-cert-title="IRMA Dr. Biral Chand Mullick Memorial Award — Best Performance (3rd), Centre No. 67">
+            <div class="aff-card-top"><span>12</span><small>IRMA Award</small></div>
+            <div class="aff-thumb"><img src="assets/certificates/irma-memorial-award.jpg" alt="IRMA Dr. Biral Chand Mullick Memorial Award" loading="lazy"></div>
+            <h3>Dr. B.C. Mullick Memorial Award</h3>
+            <p class="aff-code">Centre 67 · Best Performance (3rd) →</p>
+          </button>
         </div>
         <p class="affiliation-note">R.I.H.T. provides certification guidance and academic support for healthcare, paramedical, open schooling, and skill-based courses through its affiliated and associated organizations.</p>
-
-        <div class="cert-showcase" id="certificates">
-          <div class="cert-head">
-            <p class="eyebrow dark">OFFICIAL DOCUMENTS &amp; RECOGNITION</p>
-            <h3>Govt. Registrations, Approvals &amp; Awards</h3>
-            <p>Tap any certificate below to view the full document clearly.</p>
-          </div>
-          <div class="cert-grid" id="cert-grid">
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/mca-incorporation.jpg" data-cert-title="Ministry of Corporate Affairs (Govt. of India) — Certificate of Incorporation (CIN: U85500WR2026NPL294791)">
-              <div class="cert-thumb"><img src="assets/certificates/mca-incorporation.jpg" alt="Ministry of Corporate Affairs Certificate of Incorporation for Rabindra Institute For Health Training Foundation" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">Govt. of India · MCA</span><strong>Certificate of Incorporation</strong><small>CIN: U85500WR2026NPL294791</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/niti-aayog-darpan.jpg" data-cert-title="NITI Aayog NGO Darpan — Certificate of Enrollment (ID: WB/2026/1127001)">
-              <div class="cert-thumb"><img src="assets/certificates/niti-aayog-darpan.jpg" alt="NITI Aayog NGO Darpan Certificate of Enrollment WB/2026/1127001" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">NITI Aayog · Govt. of India</span><strong>NGO Darpan Enrollment</strong><small>Unique ID: WB/2026/1127001</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/iso-9001-2015.jpg" data-cert-title="ISO 9001:2015 Certificate of Registration — Paramedical Training Centre (TSNUK99628)">
-              <div class="cert-thumb"><img src="assets/certificates/iso-9001-2015.jpg" alt="ISO 9001:2015 Certificate of Registration TSNUK99628" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">ISO Certified</span><strong>ISO 9001:2015 Registration</strong><small>Cert No: TSNUK99628</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/trade-registration-form11.jpg" data-cert-title="West Bengal Gram Panchayat Form 11 — Trade Registration Certificate (Reg No: 1617)">
-              <div class="cert-thumb"><img src="assets/certificates/trade-registration-form11.jpg" alt="West Bengal Trade Registration Certificate Form 11 No 1617" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">Local Authority · WB</span><strong>Trade Registration (Form 11)</strong><small>Reg No: 1617 · Kandi, Murshidabad</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/irma-authorisation.jpg" data-cert-title="Indian Rural Medical Association (IRMA) — Centre #62 &amp; #67 Authorisation">
-              <div class="cert-thumb"><img src="assets/certificates/irma-authorisation.jpg" alt="IRMA Centre #62 and #67 Authorisation Letter" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">IRMA Authorisation</span><strong>Authorised Study Centre</strong><small>Centre #62 &amp; #67 · IRMA</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/bss-authorisation.jpg" data-cert-title="Bharat Sevak Samaj (BSS) — Authorised Training Centre Certificate (WB/40078)">
-              <div class="cert-thumb"><img src="assets/certificates/bss-authorisation.jpg" alt="Bharat Sevak Samaj Authorised Training Centre Certificate WB/40078" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">BSS Affiliation</span><strong>Authorised Training Centre</strong><small>Centre No: WB/40078</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/ssu-representation.jpg" data-cert-title="Sikkim Skill University (SSU) — Certificate of Representation (APP Code: SSU242636)">
-              <div class="cert-thumb"><img src="assets/certificates/ssu-representation.jpg" alt="Sikkim Skill University Certificate of Representation SSU242636" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">University Partner · SSU</span><strong>Certificate of Representation</strong><small>APP Code: SSU242636</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/gsdm-msu-approval.jpg" data-cert-title="Gramin Skill Development Mission (GSDM) &amp; Medhavi Skills University — Approval TC353805">
-              <div class="cert-thumb"><img src="assets/certificates/gsdm-msu-approval.jpg" alt="GSDM and Medhavi Skills University Certificate of Approval TC353805" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">GSDM &amp; MSU</span><strong>Certificate of Approval</strong><small>Code: TC353805 · Short Term Courses</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/bosse-authorisation.jpg" data-cert-title="Board of Open Schooling &amp; Skill Education (BOSSE, Sikkim) — Authorization C-1132">
-              <div class="cert-thumb"><img src="assets/certificates/bosse-authorisation.jpg" alt="BOSSE Sikkim Authorization Letter Ref C-1132" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">Open Schooling · BOSSE</span><strong>Admission Counselor Auth</strong><small>Ref: BOSSE/CON/Admission 2024/C-1132</small></div>
-            </button>
-            <button class="cert-card" type="button" data-cert-image="assets/certificates/irma-memorial-award.jpg" data-cert-title="IRMA Dr. Biral Chand Mullick Memorial Award — Best Performance (3rd), Centre No. 67">
-              <div class="cert-thumb"><img src="assets/certificates/irma-memorial-award.jpg" alt="Dr. Biral Chand Mullick Memorial Award for Centre No 67" loading="lazy"></div>
-              <div class="cert-meta"><span class="cert-tag">Excellence Award · IRMA</span><strong>Dr. B.C. Mullick Memorial Award</strong><small>Centre No. 67 · Best Performance (3rd)</small></div>
-            </button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -408,7 +430,7 @@
     <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Next image">›</button>
   </dialog>
 
-  <script src="script.js?v=20261208-certs"></script>
+  <script src="script.js?v=20261208-certs2"></script>
   <script src="visitor-counter.js" defer></script>
 </body>
 </html>
