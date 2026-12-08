@@ -280,11 +280,15 @@ input.is-valid{border-color:#22c55e}
 </section>
 
 <section class="form-card" id="sec-2"><h2>2. Additional Details</h2><p class="hint">Select the candidate's highest completed academic qualification in Candidate Details. Supporting documents are collected separately.</p>
-<h3>15. Academic records details: (Attach certificate photocopy)</h3>
-<div class="table-wrap"><table class="acad-input-table"><thead><tr><th>Examine Passed</th><th>Name of Board / Council / University</th><th>Marks Obtain</th><th>Year of Passing</th></tr></thead><tbody>
-<tr><td><strong>10th</strong></td><td><input name="board_10" placeholder="e.g., WBBSE"></td><td><input name="marks_10" placeholder="e.g., 72%"></td><td><input name="year_10" inputmode="numeric" maxlength="4" placeholder="YYYY"></td></tr>
-<tr><td><strong>12th</strong></td><td><input name="board_12" placeholder="e.g., WBCHSE"></td><td><input name="marks_12" placeholder="e.g., 75%"></td><td><input name="year_12" inputmode="numeric" maxlength="4" placeholder="YYYY"></td></tr>
-<tr><td><strong>Last Qualification</strong></td><td><input name="board_last" placeholder="Board / University"></td><td><input name="marks_last" placeholder="Marks / %"></td><td><input name="year_last" inputmode="numeric" maxlength="4" placeholder="YYYY"></td></tr>
+<h3>15. Academic records details: (Attach certificate photocopy) <i class="required">*</i></h3>
+<p class="hint" id="acadBoardHint">Select your Academic Qualification above, then enter the <strong>Board / Council / University Name</strong> (e.g., WBBSE, WBCHSE, University Name) — this auto-fills <strong>FORM-F (b) Board / University</strong>.</p>
+<datalist id="boardSuggestions">
+  <option value="WBBSE"><option value="WBCHSE"><option value="WBBME"><option value="CBSE"><option value="ICSE"><option value="ISC"><option value="NIOS"><option value="Rabindra Mukta Vidyalaya"><option value="University of Calcutta"><option value="University of Kalyani"><option value="University of Burdwan"><option value="Vidyasagar University"><option value="North Bengal University"><option value="West Bengal State University"><option value="Netaji Subhas Open University"><option value="Bankura University"><option value="MAKAUT">
+</datalist>
+<div class="table-wrap"><table class="acad-input-table"><thead><tr><th>Examine Passed</th><th>Name of Board / Council / University <i class="required">*</i></th><th>Marks Obtain</th><th>Year of Passing</th></tr></thead><tbody>
+<tr><td><strong>10th</strong> <span class="req-tag" id="reqTag10"></span></td><td><input name="board_10" list="boardSuggestions" placeholder="Board name (e.g., WBBSE)"></td><td><input name="marks_10" placeholder="e.g., 72%"></td><td><input name="year_10" inputmode="numeric" maxlength="4" placeholder="YYYY"></td></tr>
+<tr><td><strong>12th</strong> <span class="req-tag" id="reqTag12"></span></td><td><input name="board_12" list="boardSuggestions" placeholder="Council / Board name (e.g., WBCHSE)"></td><td><input name="marks_12" placeholder="e.g., 75%"></td><td><input name="year_12" inputmode="numeric" maxlength="4" placeholder="YYYY"></td></tr>
+<tr><td><strong>Last Qualification</strong> <span class="req-tag" id="reqTagLast"></span></td><td><input name="board_last" list="boardSuggestions" placeholder="Board / University Name"></td><td><input name="marks_last" placeholder="Marks / %"></td><td><input name="year_last" inputmode="numeric" maxlength="4" placeholder="YYYY"></td></tr>
 </tbody></table></div>
 <h3>Additional details for FORM-F</h3><div class="grid"><div class="field"><label>Special Mark of Identification</label><input name="identification"></div><div class="field"><label>MPD No. (if already allotted)</label><input name="mpd"></div></div></section>
 
@@ -358,9 +362,23 @@ function showStatus(msg,type,waUrl){
 document.getElementById('closeStatusBtn').addEventListener('click',()=>{statusBanner.classList.remove('is-visible')});
 
 function updateQualificationFields(){
-  const hs=qualification.value==='Higher Secondary (12th Pass)'||qualification.value==='Graduation';
+  const q=qualification.value;
+  const hs=q==='Higher Secondary (12th Pass)'||q==='Graduation';
   if(mpField) mpField.style.opacity=hs?'.82':'1';
   if(hsField) hsField.style.opacity=hs?'1':'.72';
+  const b10=form.elements.namedItem('board_10');
+  const b12=form.elements.namedItem('board_12');
+  const bLast=form.elements.namedItem('board_last');
+  const hasLast=Boolean(bLast&&bLast.value.trim());
+  if(b10) b10.required=q==='Madhyamik (10th Pass)'&&!hasLast;
+  if(b12) b12.required=q==='Higher Secondary (12th Pass)'&&!hasLast;
+  if(bLast) bLast.required=q==='Graduation';
+  const t10=document.getElementById('reqTag10');
+  const t12=document.getElementById('reqTag12');
+  const tLast=document.getElementById('reqTagLast');
+  if(t10) t10.innerHTML=q==='Madhyamik (10th Pass)'?'<i class="required">*</i>':'';
+  if(t12) t12.innerHTML=q==='Higher Secondary (12th Pass)'?'<i class="required">*</i>':'';
+  if(tLast) tLast.innerHTML=q==='Graduation'?'<i class="required">*</i>':'';
 }
 qualification.addEventListener('change',updateQualificationFields);
 
@@ -582,7 +600,7 @@ phoneInput.addEventListener('input',()=>{
   if(ok) phoneInput.classList.remove('is-invalid');
 });
 
-const requiredFields=[...form.querySelectorAll('[required]')];
+const getRequiredFields=()=>[...form.querySelectorAll('[required]')];
 const progressPct=document.getElementById('progressPct');
 const progressText=document.getElementById('progressText');
 const progressFill=document.getElementById('progressFill');
@@ -590,13 +608,14 @@ const draftBadge=document.getElementById('draftBadge');
 let draftTimer=null;
 
 function updateProgress(){
+  const reqs=getRequiredFields();
   let done=0;
-  requiredFields.forEach(el=>{
+  reqs.forEach(el=>{
     if(el.type==='checkbox'){ if(el.checked) done++; }
     else if(el.id==='aadhaarInput'){ if(/^\d{12}$/.test(el.value.trim())) done++; }
     else if(el.value.trim()!=='') done++;
   });
-  const total=requiredFields.length;
+  const total=reqs.length;
   const pct=total?Math.round((done/total)*100):0;
   progressPct.textContent=pct+'%';
   progressText.textContent=done+' of '+total+' required fields filled';
@@ -644,11 +663,13 @@ function loadDraft(){
 
 form.addEventListener('input',e=>{
   if(e.target.classList) e.target.classList.remove('is-invalid');
+  if(e.target.name&&e.target.name.startsWith('board_')) updateQualificationFields();
   updateProgress();
   saveDraft();
 });
 form.addEventListener('change',e=>{
   if(e.target.classList) e.target.classList.remove('is-invalid');
+  updateQualificationFields();
   updateProgress();
   saveDraft();
 });
@@ -675,8 +696,9 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 
 function validateForm(){
+  updateQualificationFields();
   let firstInvalid=null;
-  requiredFields.forEach(el=>{
+  getRequiredFields().forEach(el=>{
     const invalid=el.type==='checkbox'?!el.checked:!el.checkValidity();
     el.classList.toggle('is-invalid',invalid);
     if(invalid&&!firstInvalid) firstInvalid=el;
@@ -714,14 +736,29 @@ const undertakings=[
 'I have read the prospectus and understood the rules and regulations of the organization regarding the CMS & ED courses and I will follow the same rules & regulations and others as and when changed by the organization.'
 ];
 
+function getLastAcademicRecord(){
+  const qual=val('qualification');
+  const lastExam=qual.includes('Graduation')?'GRADUATION':qual.includes('12th')?'12TH (HS)':qual.includes('10th')?'10TH (MADHYAMIK)':'';
+  let lastBoard=val('board_last').trim();
+  let lastYear=val('year_last').trim();
+  if(qual.includes('Graduation')){
+    if(!lastBoard) lastBoard=(val('board_12')||val('board_10')).trim();
+    if(!lastYear) lastYear=(val('year_12')||val('year_10')).trim();
+  }else if(qual.includes('12th')){
+    if(!lastBoard) lastBoard=(val('board_12')||val('board_10')).trim();
+    if(!lastYear) lastYear=(val('year_12')||val('year_10')).trim();
+  }else{
+    if(!lastBoard) lastBoard=val('board_10').trim();
+    if(!lastYear) lastYear=val('year_10').trim();
+  }
+  return {qual,lastExam,lastBoard:lastBoard.toUpperCase(),lastYear:lastYear.toUpperCase()};
+}
+
 function buildFormFBlock(copyTitle){
   const photoBox=photoData?'<img src="'+photoData+'" alt="Candidate photo">':'<span>Passport Size<br>Photo</span>';
   const signImg=signData?'<img class="sig-img" src="'+signData+'" alt="Candidate signature">':'<div style="height:22px"></div>';
   const sessionLabel=(val('session').replace(' Session','')+' '+val('year')).trim();
-  const qual=val('qualification');
-  const lastExam=qual.includes('Graduation')?'GRADUATION':qual.includes('12th')?'12TH (HS)':qual.includes('10th')?'10TH (MADHYAMIK)':'';
-  const lastBoard=(val('board_last')||(qual.includes('12th')?val('board_12'):val('board_10'))).toUpperCase();
-  const lastYear=(val('year_last')||(qual.includes('12th')?val('year_12'):val('year_10'))).toUpperCase();
+  const {lastExam,lastBoard,lastYear}=getLastAcademicRecord();
   const addrTop=[val('address'),val('village'),val('post_office'),val('via'),val('district'),val('state'),val('pin')].filter(Boolean).join(', ').toUpperCase();
   return `<div class="formf-block">
     <div class="formf-top"><span>${esc(copyTitle)}</span><span>Registration Form</span><span>FORM-F</span></div>
@@ -1089,10 +1126,7 @@ async function generateWordDocx(){
   const sessionUpper=(val('session').replace(' Session','')+' '+val('year')).trim().toUpperCase();
   const sessionNorm=(val('session').replace(' Session','')+' '+val('year')).trim();
   const addrLine=val('address')||'';
-  const qual=val('qualification');
-  const lastExam=qual.includes('Graduation')?'GRADUATION':qual.includes('12th')?'12TH (HS)':qual.includes('10th')?'10TH (MADHYAMIK)':'';
-  const lastBoard=(val('board_last')||(qual.includes('12th')?val('board_12'):val('board_10'))).toUpperCase();
-  const lastYear=(val('year_last')||(qual.includes('12th')?val('year_12'):val('year_10'))).toUpperCase();
+  const {qual,lastExam,lastBoard,lastYear}=getLastAcademicRecord();
 
   // ================= PAGE 1: ADMISSION FORM (FULL A4 PAGE) =================
   const p1Top=fixedTable([5373,5373],[rowWrap([
