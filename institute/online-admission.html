@@ -174,16 +174,17 @@ input.is-valid{border-color:#22c55e}
 .formb-sign-box{width:220px;text-align:center;font-size:8.8pt;font-weight:700;line-height:1.5}
 
 .pdf-export-root{width:794px;background:#fff;color:#111}
-.pdf-export-root .doc-page{width:794px;border:0;box-shadow:none;padding:9mm 11mm}
+.pdf-export-root .doc-page{width:794px!important;max-width:none!important;border:0;box-shadow:none;padding:9mm 11mm!important}
 
 @media(max-width:820px){
   .preview-body{padding:8px;justify-items:stretch}
-  .doc-page{width:100%;padding:12px;font-size:8.4pt}
-  .doc-head{grid-template-columns:56px 1fr 68px;gap:6px}
-  .doc-logo{width:54px;height:54px}
-  .doc-photo-box{width:66px;height:82px;font-size:6.5pt}
-  .formf-head{grid-template-columns:1fr;justify-items:center;text-align:center}
-  .formf-right{align-items:center;width:100%}
+  .preview-body .doc-page{width:100%;padding:12px;font-size:8.4pt}
+  .preview-body .doc-head{grid-template-columns:56px 1fr 68px;gap:6px}
+  .preview-body .doc-logo{width:54px;height:54px}
+  .preview-body .doc-photo-box{width:66px;height:82px;font-size:6.5pt}
+  .preview-body .formf-head{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .preview-body .formf-right{align-items:center;width:100%}
+  .preview-body .form-tbl{table-layout:auto}
 }
 @media(max-width:650px){
   html{scroll-padding-top:134px}
@@ -325,8 +326,17 @@ function preloadDataUrl(url,cb){
 preloadDataUrl('assets/logo.png',d=>{rihtLogoData=d});
 preloadDataUrl('assets/irma-logo.png',d=>{irmaLogoData=d});
 
-function showStatus(msg,type){
+function showStatus(msg,type,waUrl){
   statusText.textContent=msg;
+  if(waUrl){
+    const a=document.createElement('a');
+    a.href=waUrl;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
+    a.textContent=' Open WhatsApp →';
+    a.style.cssText='display:inline-block;margin-left:8px;color:#0a1730;font-weight:800;text-decoration:underline';
+    statusText.appendChild(a);
+  }
   statusBanner.className='status-banner is-visible '+(type==='error'?'is-error':'is-success');
 }
 document.getElementById('closeStatusBtn').addEventListener('click',()=>{statusBanner.classList.remove('is-visible')});
@@ -568,10 +578,11 @@ function buildFormFPage(copyTitle){
     </div>
     <p class="block-note">Must fill in BLOCK LETTERS</p>
     <table class="form-tbl">
-      <tr><td class="no-col">1.</td><td class="lbl" style="width:185px">Name of the Candidate</td><td class="val" colspan="5">${upper('name')}</td></tr>
+      <colgroup><col style="width:26px"><col style="width:132px"><col><col style="width:76px"><col><col style="width:62px"><col></colgroup>
+      <tr><td class="no-col">1.</td><td class="lbl">Name of the Candidate</td><td class="val" colspan="5">${upper('name')}</td></tr>
       <tr><td class="no-col">2.</td><td class="lbl">Father’s/husband’s Name</td><td class="val" colspan="5">${upper('guardian')}</td></tr>
       <tr><td class="no-col" rowspan="3">3.</td><td class="lbl">Permanent address</td><td class="val" colspan="5">${esc(addrTop)}</td></tr>
-      <tr><td class="lbl">Village</td><td class="val">${upper('village')}</td><td class="lbl" style="width:72px">Post Office</td><td class="val">${upper('post_office')}</td><td class="lbl" style="width:36px">Via</td><td class="val">${upper('via')}</td></tr>
+      <tr><td class="lbl">Village</td><td class="val">${upper('village')}</td><td class="lbl">Post Office</td><td class="val">${upper('post_office')}</td><td class="lbl">Via</td><td class="val">${upper('via')}</td></tr>
       <tr><td class="lbl">District</td><td class="val">${upper('district')}</td><td class="lbl">State</td><td class="val">${upper('state')}</td><td class="lbl">PIN Code</td><td class="val">${upper('pin')}</td></tr>
       <tr><td class="no-col" rowspan="3">4.</td><td class="lbl">Correspondence address</td><td class="val" colspan="5">${esc(addrTop||'DO')}</td></tr>
       <tr><td class="lbl">Village</td><td class="val">${upper('village')}</td><td class="lbl">Post Office</td><td class="val">${upper('post_office')}</td><td class="lbl">Via</td><td class="val">${upper('via')}</td></tr>
@@ -612,12 +623,13 @@ function makePages(){
     </div>
     <div class="doc-session">Session – ${esc(sessionLabel)}</div>
     <table class="form-tbl">
-      <tr><td class="no-col"></td><td class="lbl" style="width:165px">Course Name</td><td class="val" colspan="4">: ${esc(val('course'))}</td></tr>
+      <colgroup><col style="width:26px"><col style="width:136px"><col><col style="width:26px"><col style="width:124px"><col></colgroup>
+      <tr><td class="no-col"></td><td class="lbl">Course Name</td><td class="val" colspan="4">: ${esc(val('course'))}</td></tr>
       <tr><td class="no-col">1.</td><td class="lbl">Name of the Candidate</td><td class="val" colspan="4">${esc(val('name'))}</td></tr>
       <tr><td class="no-col">2.</td><td class="lbl">Father’s/Husband’s Name</td><td class="val" colspan="4">${esc(val('guardian'))}</td></tr>
       <tr><td class="no-col" rowspan="3">3.</td><td class="lbl">Address Line 1</td><td class="val" colspan="4">${esc(addrLine)}</td></tr>
-      <tr><td class="lbl">Village / City</td><td class="val">${esc(val('village')||'—')}</td><td class="lbl" style="width:85px">Post Office</td><td class="val" colspan="2">${esc(val('post_office')||'—')}</td></tr>
-      <tr><td class="lbl">District</td><td class="val">${esc(val('district')||'—')}</td><td class="lbl">State / Pin</td><td class="val" colspan="2">${esc([val('state'),val('pin')].filter(Boolean).join(' - ')||'—')}</td></tr>
+      <tr><td class="lbl">Village / City</td><td class="val">${esc(val('village')||'—')}</td><td class="lbl" colspan="2">Post Office</td><td class="val">${esc(val('post_office')||'—')}</td></tr>
+      <tr><td class="lbl">District</td><td class="val">${esc(val('district')||'—')}</td><td class="lbl" colspan="2">State / Pin</td><td class="val">${esc([val('state'),val('pin')].filter(Boolean).join(' - ')||'—')}</td></tr>
       <tr><td class="no-col">4.</td><td class="lbl">Sex</td><td class="val">${esc(val('sex'))}</td><td class="no-col">5.</td><td class="lbl">Marital Status</td><td class="val">${esc(val('marital'))}</td></tr>
       <tr><td class="no-col">6.</td><td class="lbl">Blood Group</td><td class="val">${esc(val('blood')||'—')}</td><td class="no-col">7.</td><td class="lbl">Date of Birth</td><td class="val">${esc(val('dob'))}</td></tr>
       <tr><td class="no-col">8.</td><td class="lbl">AADHAAR No</td><td class="val">${esc(val('aadhaar'))}</td><td class="no-col">9.</td><td class="lbl">Academic Qualification</td><td class="val">${esc(val('qualification'))}</td></tr>
@@ -781,7 +793,8 @@ function writeFallbackPdf(pdf){
   undertakings.forEach((u,i)=>line((i+1)+'. '+u,8));
 }
 
-function makeHtml2PdfOpts(filename){
+function makeHtml2PdfOpts(filename,pageHeightPx){
+  const h=Math.max(1000,pageHeightPx||1123);
   return {
     margin:0,
     filename,
@@ -791,23 +804,36 @@ function makeHtml2PdfOpts(filename){
       useCORS:true,
       allowTaint:true,
       backgroundColor:'#ffffff',
+      x:0,
+      y:0,
       scrollX:0,
       scrollY:0,
-      windowWidth:794,
+      width:794,
+      height:h,
+      windowWidth:1200,
+      windowHeight:h+120,
       onclone:(clonedDoc)=>{
         clonedDoc.querySelectorAll('.top,main.wrap,.preview-dialog,.footer-note,#printArea').forEach(el=>{el.style.display='none'});
         const overlay=clonedDoc.querySelector('.html2pdf__overlay');
         if(overlay){
-          overlay.style.position='static';
-          overlay.style.opacity='1';
-          overlay.style.overflow='visible';
-          overlay.style.background='#ffffff';
+          overlay.style.position='fixed';
+          overlay.style.left='0';
+          overlay.style.top='0';
+          overlay.style.right='auto';
+          overlay.style.bottom='auto';
+          overlay.style.width='794px';
           overlay.style.height='auto';
+          overlay.style.overflow='visible';
+          overlay.style.opacity='1';
+          overlay.style.background='#ffffff';
         }
         const container=clonedDoc.querySelector('.html2pdf__container');
         if(container){
-          container.style.position='static';
+          container.style.position='relative';
+          container.style.left='0';
+          container.style.top='0';
           container.style.width='794px';
+          container.style.height='auto';
           container.style.margin='0';
           container.style.background='#ffffff';
         }
@@ -830,15 +856,20 @@ form.addEventListener('submit',async e=>{
   try{
     if(!window.html2pdf) throw new Error('PDF library unavailable');
     const filename='RIHT-Admission-'+(val('name').trim().replace(/[^a-z0-9]+/gi,'-')||'Student')+'.pdf';
-    const opts=makeHtml2PdfOpts(filename);
     const pageCanvases=[];
 
     for(let i=0;i<pagesHtml.length;i++){
       const wrap=document.createElement('div');
       wrap.className='pdf-export-root';
+      wrap.style.cssText='position:fixed;left:-12000px;top:0;width:794px;background:#fff;pointer-events:none;z-index:-1;';
       wrap.innerHTML=pagesHtml[i];
+      document.body.appendChild(wrap);
       await Promise.all([...wrap.querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
-      const worker=html2pdf().set(opts).from(wrap);
+      const pageH=Math.ceil(wrap.scrollHeight);
+      wrap.remove();
+      wrap.style.cssText='';
+
+      const worker=html2pdf().set(makeHtml2PdfOpts(filename,pageH)).from(wrap);
       await worker.toCanvas();
       pageCanvases.push({canvas:worker.prop?.canvas,worker});
     }
@@ -852,29 +883,28 @@ form.addEventListener('submit',async e=>{
     }else{
       while(pdf.getNumberOfPages()>1) pdf.deletePage(pdf.getNumberOfPages());
       pdf.setPage(1);
-      // Re-add clean scaled page 1 on fresh page and delete raw overflowed page 1 if needed
       for(let i=0;i<pageCanvases.length;i++){
         const c=pageCanvases[i].canvas;
         if(!canvasHasInk(c)) continue;
         if(i>0) pdf.addPage();
         else{
-          // clear page 1 cleanly by adding fresh page and deleting old page 1
           pdf.addPage();
           pdf.deletePage(1);
           pdf.setPage(1);
         }
-        const ratio=Math.min(204/c.width,290/c.height);
+        const ratio=Math.min(198/c.width,286/c.height);
         const wMm=c.width*ratio;
         const hMm=c.height*ratio;
         const xMm=(210-wMm)/2;
-        const yMm=3.5;
+        const yMm=5;
         pdf.addImage(c.toDataURL('image/jpeg',.95),'JPEG',xMm,yMm,wMm,hMm);
       }
     }
 
     pdf.save(filename);
-    window.open('https://wa.me/916297193609?text='+encodeURIComponent('Hello Rabindra Institute for Health Training, I have completed my online admission form for '+val('name')+'. I am attaching my admission PDF and the required documents.'),'_blank','noopener');
-    showStatus('5-page PDF downloaded. Please attach the PDF and selected document files in WhatsApp and send them to 6297193609.','success');
+    const waUrl='https://wa.me/916297193609?text='+encodeURIComponent('Hello Rabindra Institute for Health Training, I have completed my online admission form for '+val('name')+'. I am attaching my admission PDF and the required documents.');
+    window.open(waUrl,'_blank','noopener');
+    showStatus('5-page PDF downloaded. Please attach the PDF and selected document files in WhatsApp and send them to 6297193609.','success',waUrl);
   }catch(err){
     showStatus('Automatic PDF download could not run. Please tap "Preview PDF" and choose Print / Save as PDF.','error');
     console.error(err);
