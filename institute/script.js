@@ -221,79 +221,20 @@ lightbox?.addEventListener("click", (event) => {
 });
 
 
-// Sync course count stat and animate stats counters on scroll
-const courseCountStat = document.querySelector("#stat-course-count");
-if (courseCountStat) {
-  courseCountStat.dataset.count = String(courses.length);
-  courseCountStat.textContent = `${courses.length}${courseCountStat.dataset.suffix || ""}`;
-}
+// Premium scroll reveals and subtle 3D card interaction
+const revealTargets=document.querySelectorAll('.section-heading,.statement-card,.course-card,.reason-photo,.feature-list li,.affiliation-grid article,.gallery-item,.admission-copy,.enquiry-form,.footer-grid > div');
+revealTargets.forEach((element,index)=>{element.classList.add('reveal-on-scroll');element.style.transitionDelay=((index%5)*70)+'ms'});
+if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.classList.add('is-visible');observer.unobserve(entry.target)})},{threshold:.12,rootMargin:'0px 0px -45px 0px'});revealTargets.forEach(element=>revealObserver.observe(element))}else{revealTargets.forEach(element=>element.classList.add('is-visible'))}
+const canTilt=window.matchMedia('(hover: hover) and (pointer: fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(canTilt){document.querySelectorAll('.course-card,.statement-card,.affiliation-grid article').forEach(card=>{card.addEventListener('pointermove',event=>{const rect=card.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width;const y=(event.clientY-rect.top)/rect.height;const rotateY=(x-.5)*7;const rotateX=(.5-y)*7;card.style.transform='perspective(900px) rotateX('+rotateX+'deg) rotateY('+rotateY+'deg) translateY(-5px)'});card.addEventListener('pointerleave',()=>{card.style.transform=''})})}
 
-const statValues = [...document.querySelectorAll(".stat-value[data-count]")];
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const formatStat = (value, suffix) => `${Math.round(value).toLocaleString("en-IN")}${suffix}`;
 
-const runStatCounter = (el) => {
-  if (el.dataset.counted === "true") return;
-  el.dataset.counted = "true";
-  const target = Number(el.dataset.count || 0);
-  const suffix = el.dataset.suffix || "";
-  if (!Number.isFinite(target) || prefersReducedMotion) {
-    el.textContent = formatStat(target, suffix);
-    return;
-  }
-  const duration = 950;
-  const start = performance.now();
-  const step = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = formatStat(target * eased, suffix);
-    if (progress < 1) {
-      window.requestAnimationFrame(step);
-    } else {
-      el.textContent = formatStat(target, suffix);
-    }
-  };
-  window.requestAnimationFrame(step);
-};
-
-if (statValues.length) {
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    const statObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        runStatCounter(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.35 });
-    statValues.forEach((el) => statObserver.observe(el));
-  } else {
-    statValues.forEach(runStatCounter);
-  }
-}
-
-// Clean scroll reveals and sticky header shadow
-const revealTargets = document.querySelectorAll(".hero-stat, .quote-shell, .about-photo, .about-content, .statement-card, .section-heading, .course-card, .unique-copy, .feature-list li, .affiliation-grid article, .help-card, .gallery-item, .admission-copy, .enquiry-form");
-revealTargets.forEach((element, index) => {
-  element.classList.add("reveal-on-scroll");
-  element.style.transitionDelay = `${(index % 4) * 50}ms`;
-});
-if ("IntersectionObserver" in window && !prefersReducedMotion) {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
-  revealTargets.forEach((element) => revealObserver.observe(element));
-} else {
-  revealTargets.forEach((element) => element.classList.add("is-visible"));
-}
-
-const siteHeader = document.querySelector(".site-header");
-const updateHeaderDepth = () => siteHeader?.classList.toggle("scrolled", window.scrollY > 12);
-updateHeaderDepth();
-window.addEventListener("scroll", updateHeaderDepth, { passive: true });
+// Premium loading state and header depth
+const siteLoader=document.querySelector('#site-loader');
+window.addEventListener('load',()=>{window.setTimeout(()=>siteLoader?.classList.add('is-hidden'),250)});
+const siteHeader=document.querySelector('.site-header');
+const updateHeaderDepth=()=>siteHeader?.classList.toggle('scrolled',window.scrollY>24);
+updateHeaderDepth();window.addEventListener('scroll',updateHeaderDepth,{passive:true});
 
 
 // Hero image slideshow — reliable on desktop and mobile
