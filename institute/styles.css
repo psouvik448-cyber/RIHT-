@@ -14,13 +14,15 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; overflow-x: clip; max-width: 100%; }
 body {
   margin: 0;
   color: var(--ink);
   background: var(--white);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.6;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 body.menu-open { overflow: hidden; }
@@ -352,13 +354,13 @@ h1 {
   .brand strong { font-size: 0.73rem; }
   .brand small { font-size: 0.59rem; }
   .menu-toggle { display: inline-flex; }
-  nav { position: fixed; inset: 70px 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 20px 26px; background: #07172f; box-shadow: var(--shadow); z-index: 110; max-height: calc(100vh - 70px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  nav.open { display: flex; }
-  nav a { padding: 14px 6px; border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 0.96rem; }
-  .nav-cta { margin-top: 10px; text-align: center; }
-  .hero { min-height: 760px; }
+  #site-nav { position: fixed; inset: 70px 0 auto; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 20px 26px; background: #07172f; box-shadow: var(--shadow); z-index: 110; max-height: calc(100vh - 70px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #site-nav.open { display: flex; }
+  #site-nav a { padding: 14px 6px; border-bottom: 1px solid rgba(255,255,255,0.09); font-size: 0.96rem; }
+  #site-nav .nav-cta { margin-top: 10px; text-align: center; }
+  .hero { min-height: 540px; }
   .hero-overlay { background: linear-gradient(0deg, rgba(4,18,40,0.98) 10%, rgba(4,20,43,0.55) 100%); }
-  .hero-content { padding: 154px 0 70px; }
+  .hero-content { padding: 68px 0 56px; }
   h1 { font-size: clamp(3rem, 14vw, 5rem); }
   .quick-grid { grid-template-columns: 1fr; padding: 16px 0; }
   .quick-grid > div, .quick-grid > div:first-child, .quick-grid > div:last-child { min-height: auto; padding: 14px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.2); }
@@ -437,7 +439,7 @@ h1 {
 nav a{transition:color .25s ease,background .25s ease,transform .25s ease}
 .updates-home-button{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;color:#fff!important;background:var(--cyan);border:1px solid rgba(255,255,255,.2);border-radius:12px;text-decoration:none;font-size:.82rem;font-weight:850;white-space:nowrap;box-shadow:0 8px 22px rgba(8,165,200,.22);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
 .updates-home-button:hover,.updates-home-button:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(8,165,200,.28);background:#0793b3}
-@media(max-width:780px){.updates-home-button{width:100%;margin-top:8px}.nav-notification{order:99}}
+@media(max-width:780px){.nav-shell{flex-wrap:wrap;gap:10px;padding:8px 0}.updates-home-button{width:100%;margin-top:4px}.nav-notification{order:99}.help-grid>*,.course-grid>*,.affiliation-grid>*,.mission-grid>*{min-width:0}}
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -892,7 +894,7 @@ nav a{transition:color .25s ease,background .25s ease,transform .25s ease}
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 780px) {
-  nav.open { animation: navDrawerIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  #site-nav.open { animation: navDrawerIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
   #site-nav a.is-active::after { display: none; }
 }
 
@@ -989,16 +991,18 @@ nav a{transition:color .25s ease,background .25s ease,transform .25s ease}
   .floating-actions .floating-whatsapp { display: none; }
   .mobile-dock {
     position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    top: auto !important;
+    inset: auto 0 0 !important;
     z-index: 95;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
+    max-height: none;
+    overflow: visible;
     padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
     background: rgba(7, 23, 49, 0.96);
     border-top: 1px solid rgba(115, 230, 245, 0.22);
+    border-bottom: 0;
     backdrop-filter: blur(12px);
     box-shadow: 0 -8px 26px rgba(4, 14, 32, 0.28);
   }
@@ -1008,6 +1012,7 @@ nav a{transition:color .25s ease,background .25s ease,transform .25s ease}
     justify-content: center;
     min-height: 42px;
     padding: 6px 4px;
+    border: 0;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.08);
     color: #e9f4ff;
