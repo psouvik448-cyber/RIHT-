@@ -121,6 +121,11 @@ input.is-valid{border-color:#22c55e}
 .doc .sigline{border-top:1px solid #111;text-align:center;padding-top:6px;min-width:0;width:100%;font-size:9pt}
 .doc .photo{width:90px;height:115px;object-fit:contain;object-position:center}
 .doc .declaration{font-size:9pt;text-align:justify;margin:8px 0;line-height:1.42}
+.pdf-export-root{width:734px;background:#fff;color:#111}
+.pdf-export-root .doc{padding:3mm 4mm;min-height:auto;box-shadow:none}
+.pdf-export-root .doc .docrow{flex-direction:row;gap:10px;break-inside:avoid;page-break-inside:avoid}
+.pdf-export-root .doc .docrow b{min-width:175px}
+.pdf-export-root .doc .declaration,.pdf-export-root .doc h3{break-inside:avoid;page-break-inside:avoid}
 
 @media(max-width:650px){
   html{scroll-padding-top:134px}
@@ -488,25 +493,139 @@ document.getElementById('dialogCloseBtn').addEventListener('click',()=>previewDi
 document.getElementById('dialogPrintBtn').addEventListener('click',()=>{previewDialog.close();window.print()});
 previewDialog.addEventListener('click',e=>{if(e.target===previewDialog) previewDialog.close()});
 
+function canvasHasInk(canvas){
+  if(!canvas||!canvas.width||!canvas.height) return false;
+  try{
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    if(!ctx) return true;
+    const w=canvas.width,h=Math.min(canvas.height,1600);
+    const stepX=Math.max(1,Math.floor(w/40)),stepY=Math.max(1,Math.floor(h/40));
+    const data=ctx.getImageData(0,0,w,h).data;
+    for(let y=0;y<h;y+=stepY){
+      for(let x=0;x<w;x+=stepX){
+        const i=(y*w+x)*4;
+        if(data[i+3]>10&&(data[i]<245||data[i+1]<245||data[i+2]<245)) return true;
+      }
+    }
+    return false;
+  }catch(_){return true}
+}
+
+function writeFallbackPdf(pdf){
+  if(!pdf) return;
+  while(pdf.getNumberOfPages()>1) pdf.deletePage(pdf.getNumberOfPages());
+  pdf.setPage(1);
+  let y=14;
+  const pageH=282,maxW=182;
+  const line=(text,size=10,bold=false,center=false)=>{
+    pdf.setFont('helvetica',bold?'bold':'normal');
+    pdf.setFontSize(size);
+    const lines=pdf.splitTextToSize(String(text||''),maxW);
+    lines.forEach(l=>{
+      if(y>pageH){pdf.addPage();y=14}
+      if(center) pdf.text(l,105,y,{align:'center'});
+      else pdf.text(l,14,y);
+      y+=size*0.46+1.2;
+    });
+  };
+  line('RABINDRA INSTITUTE FOR HEALTH TRAINING',14,true,true);
+  line('ADMISSION & REGISTRATION FORM',11,true,true);
+  line('Centre - 67 | Authorised Centre of INDIAN RURAL MEDICAL ASSOCIATION',8.5,false,true);
+  y+=2;
+  line('Session: '+val('session')+' '+val('year')+' | Course: '+val('course')+' | Centre No.: 067',9.5,true);
+  y+=2;
+  line('Candidate Details',11,true);
+  [
+    ['1. Name of the Candidate',val('name')],
+    ["2. Father's/Husband's Name",val('guardian')],
+    ['3. Address',val('address')],
+    ['4. Sex',val('sex')],
+    ['5. Marital Status',val('marital')],
+    ['6. Blood Group',val('blood')],
+    ['7. Date of Birth',val('dob')],
+    ['8. AADHAAR No',val('aadhaar')],
+    ['9. Academic Qualification',val('qualification')],
+    ['10. Mode of Training',val('mode')],
+    ['11. Occupation',val('occupation')],
+    ['12. Nationality',val('nationality')],
+    ['13. Religion',val('religion')],
+    ['14. Language',val('language')],
+    ['16. Personal Contact number (W)',val('phone')],
+    ['17. Email id',val('email')],
+    ['Special mark of Identification',val('identification')],
+    ['MPD No.',val('mpd')],
+    ['Place / Date',val('place')+' / '+val('application_date')]
+  ].forEach(([k,v])=>line(k+': '+(v||'—'),9.5));
+  y+=2;
+  line('DECLARATION',10.5,true);
+  declarations.forEach((d,i)=>line((i+1)+'. '+d,8));
+  y+=2;
+  line('LETTER OF UNDERTAKING | FORM-B',10.5,true);
+  undertakings.forEach((u,i)=>line((i+1)+'. '+u,8));
+}
+
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!validateForm()) return;
-  const area=renderPrintArea();
-  area.style.display='block';
+  const html=makeDocs();
+  document.getElementById('printArea').innerHTML=html;
+  const pdfWrap=document.createElement('div');
+  pdfWrap.className='pdf-export-root';
+  pdfWrap.innerHTML=html;
   const btn=form.querySelector('[type=submit]');
   btn.disabled=true;
   btn.textContent='Preparing PDF…';
   try{
     if(!window.html2pdf) throw new Error('PDF library unavailable');
+    await Promise.all([...pdfWrap.querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
     const filename='RIHT-Admission-'+(val('name').trim().replace(/[^a-z0-9]+/gi,'-')||'Student')+'.pdf';
-    await html2pdf().set({margin:0,filename,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(area).save();
+    const worker=html2pdf().set({
+      margin:[8,8,8,8],
+      filename,
+      image:{type:'jpeg',quality:.96},
+      html2canvas:{
+        scale:2,
+        useCORS:true,
+        allowTaint:true,
+        backgroundColor:'#ffffff',
+        scrollX:0,
+        scrollY:0,
+        windowWidth:794,
+        onclone:(clonedDoc)=>{
+          clonedDoc.querySelectorAll('.top,main.wrap,.preview-dialog,.footer-note,#printArea').forEach(el=>{el.style.display='none'});
+          const overlay=clonedDoc.querySelector('.html2pdf__overlay');
+          if(overlay){
+            overlay.style.position='static';
+            overlay.style.opacity='1';
+            overlay.style.overflow='visible';
+            overlay.style.background='#ffffff';
+            overlay.style.height='auto';
+          }
+          const container=clonedDoc.querySelector('.html2pdf__container');
+          if(container){
+            container.style.position='static';
+            container.style.width='734px';
+            container.style.margin='0 auto';
+            container.style.background='#ffffff';
+          }
+          clonedDoc.documentElement.scrollTop=0;
+          clonedDoc.body.scrollTop=0;
+        }
+      },
+      jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+      pagebreak:{mode:['avoid-all','css','legacy']}
+    }).from(pdfWrap);
+    await worker.toPdf();
+    if(!canvasHasInk(worker.prop?.canvas)){
+      writeFallbackPdf(worker.prop?.pdf);
+    }
+    await worker.save();
     window.open('https://wa.me/916297193609?text='+encodeURIComponent('Hello Rabindra Institute for Health Training, I have completed my online admission form for '+val('name')+'. I am attaching my admission PDF and the required documents.'),'_blank','noopener');
     showStatus('PDF downloaded. Please attach the PDF and selected document files in WhatsApp and send them to 6297193609.','success');
   }catch(err){
     showStatus('Automatic PDF download could not run. Please tap "Preview PDF" and choose Print / Save as PDF.','error');
     console.error(err);
   }finally{
-    area.style.display='none';
     btn.disabled=false;
     btn.textContent='Generate Single Admission PDF & Open WhatsApp';
   }
