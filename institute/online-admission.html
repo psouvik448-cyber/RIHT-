@@ -141,25 +141,34 @@ input.is-valid{border-color:#22c55e}
 .decl-item{font-size:8.6pt;text-align:justify;line-height:1.4;margin:5px 0}
 .sig-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:16px;font-size:8.8pt;font-weight:700}
 .sig-right{text-align:center;min-width:190px}
-.sig-img{height:38px;max-width:150px;object-fit:contain;display:block;margin:0 auto 3px}
+.sig-img{height:38px;max-width:150px;object-fit:contain;display:block;margin:0 auto 3px;mix-blend-mode:multiply;background:transparent}
 .sig-line{border-top:1px solid #111;padding-top:3px;font-size:8.5pt;font-weight:700}
 .refund-box{margin-top:18px;padding-top:12px;border-top:1.5px dashed #444}
 .refund-box ul{margin:4px 0 8px 18px;padding:0;font-size:8.6pt}
 
-/* FORM-F (Head Office Copy & Organisers' Copy) */
-.formf-top{display:flex;justify-content:space-between;font-size:9.5pt;font-weight:800;border-bottom:1.5px solid #111;padding-bottom:3px;margin-bottom:6px}
-.formf-head{display:grid;grid-template-columns:150px 1fr 150px;gap:8px;align-items:start;margin-bottom:6px}
-.office-use{border:1px solid #222;padding:5px 6px;font-size:7.6pt;line-height:1.45}
-.office-use b{display:block;margin-bottom:2px;text-decoration:underline}
+/* FORM-F Combined 1-Page Layout (Head Office Copy + Organisers' Copy) */
+.formf-block{padding-bottom:6px}
+.formf-divider{border-top:1.5px dashed #555;margin:6px 0 7px;position:relative;text-align:center}
+.formf-top{display:flex;justify-content:space-between;font-size:8.2pt;font-weight:800;border-bottom:1px solid #111;padding-bottom:2px;margin-bottom:4px}
+.formf-head{display:grid;grid-template-columns:138px 1fr 142px;gap:6px;align-items:start;margin-bottom:3px}
+.office-use{border:1px solid #222;padding:3px 5px;font-size:6.8pt;line-height:1.3}
+.office-use b{display:block;margin-bottom:1px;text-decoration:underline}
 .formf-center{text-align:center}
-.formf-center img{width:54px;height:54px;object-fit:contain;margin:0 auto 3px}
-.formf-center h2{margin:0;font-size:11.5pt;font-weight:800;color:#9b1c1c}
-.formf-center p{margin:1px 0;font-size:8pt;font-weight:700}
-.formf-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.formf-center img{width:38px;height:38px;object-fit:contain;margin:0 auto 2px}
+.formf-center h2{margin:0;font-size:9.8pt;font-weight:800;color:#9b1c1c;line-height:1.15}
+.formf-center p{margin:1px 0;font-size:7pt;font-weight:700;line-height:1.2}
+.formf-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .formf-right .office-use{width:100%}
-.block-note{text-align:center;font-size:8.2pt;font-weight:800;letter-spacing:.06em;margin:4px 0 5px;text-transform:uppercase}
-.formf-sign-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:end;margin-top:20px;font-size:8.5pt;font-weight:700}
+.formf-right .doc-photo-box{width:62px;height:72px;font-size:6.2pt;padding:2px}
+.block-note{text-align:center;font-size:7.2pt;font-weight:800;letter-spacing:.05em;margin:2px 0 3px;text-transform:uppercase}
+.formf-tbl{margin-bottom:4px}
+.formf-tbl td,.formf-tbl th{padding:1.8px 4px!important;font-size:7.3pt!important;line-height:1.18!important}
+.formf-tbl .sig-cell{height:24px;padding:1px 4px!important}
+.formf-tbl .sig-img{height:22px;margin:0}
+.formf-sign-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end;margin-top:8px;font-size:7.4pt;font-weight:700}
 .formf-sign-cell{text-align:center}
+.formf-sign-cell .sig-img{height:24px;margin:0 auto 2px}
+.formf-sign-cell .sig-line{font-size:7.2pt;padding-top:2px}
 
 /* FORM-B Letter of Undertaking */
 .formb-header{text-align:center;border-bottom:1.5px solid #111;padding-bottom:6px;margin-bottom:10px}
@@ -174,7 +183,9 @@ input.is-valid{border-color:#22c55e}
 .formb-sign-box{width:220px;text-align:center;font-size:8.8pt;font-weight:700;line-height:1.5}
 
 .pdf-export-root{width:794px;background:#fff;color:#111}
-.pdf-export-root .doc-page{width:794px!important;max-width:none!important;border:0;box-shadow:none;padding:9mm 11mm!important}
+.pdf-export-root .doc-page{width:794px!important;max-width:none!important;border:0;box-shadow:none;padding:8mm 10mm!important}
+.html2pdf__overlay{left:0!important;top:0!important;right:auto!important;bottom:auto!important;width:794px!important;height:auto!important;overflow:visible!important}
+.html2pdf__container{left:0!important;top:0!important;right:auto!important;width:794px!important;margin:0!important;background:#fff!important}
 
 @media(max-width:820px){
   .preview-body{padding:8px;justify-items:stretch}
@@ -291,7 +302,7 @@ input.is-valid{border-color:#22c55e}
 
 <dialog class="preview-dialog" id="previewDialog" aria-label="Admission form PDF preview">
   <div class="preview-head">
-    <strong>Admission Form Preview (5 Pages · A4)</strong>
+    <strong>Admission Form Preview (4 Pages · A4)</strong>
     <div class="preview-head-actions">
       <button type="button" class="preview-print-btn" id="dialogPrintBtn">Print / Save PDF</button>
       <button type="button" class="preview-close-btn" id="dialogCloseBtn">Close</button>
@@ -353,6 +364,75 @@ function formatBytes(bytes){
   return bytes<1024*1024 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/(1024*1024)).toFixed(1)+' MB';
 }
 
+function cleanSignatureImage(dataUrl){
+  return new Promise(resolve=>{
+    const img=new Image();
+    img.onload=()=>{
+      try{
+        const maxW=560;
+        const scale=img.width>maxW?(maxW/img.width):1;
+        const w=Math.max(1,Math.round(img.width*scale));
+        const h=Math.max(1,Math.round(img.height*scale));
+        const c=document.createElement('canvas');
+        c.width=w;c.height=h;
+        const ctx=c.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(img,0,0,w,h);
+        const im=ctx.getImageData(0,0,w,h);
+        const d=im.data;
+        // Sample border brightness to adapt to paper color/shadow
+        let lumSum=0,lumCnt=0;
+        for(let x=0;x<w;x+=Math.max(1,Math.floor(w/20))){
+          for(const y of [0,h-1]){
+            const idx=(y*w+x)*4;
+            lumSum+=0.299*d[idx]+0.587*d[idx+1]+0.114*d[idx+2];
+            lumCnt++;
+          }
+        }
+        const bgLum=Math.max(150,lumCnt?(lumSum/lumCnt):235);
+        const cutHigh=bgLum-18;
+        const cutLow=Math.max(60,bgLum-78);
+        let minX=w,minY=h,maxX=-1,maxY=-1;
+        for(let y=0;y<h;y++){
+          for(let x=0;x<w;x++){
+            const i=(y*w+x)*4;
+            const r=d[i],g=d[i+1],b=d[i+2],a=d[i+3];
+            if(a<15){d[i+3]=0;continue}
+            const lum=0.299*r+0.587*g+0.114*b;
+            if(lum>=cutHigh){
+              d[i+3]=0;
+            }else{
+              const factor=lum>cutLow?Math.max(0,Math.min(1,(cutHigh-lum)/(cutHigh-cutLow))):1;
+              d[i]=Math.max(0,Math.round(r*0.72));
+              d[i+1]=Math.max(0,Math.round(g*0.72));
+              d[i+2]=Math.max(0,Math.round(b*0.78));
+              d[i+3]=Math.round(a*factor);
+              if(d[i+3]>25){
+                if(x<minX) minX=x;if(x>maxX) maxX=x;
+                if(y<minY) minY=y;if(y>maxY) maxY=y;
+              }
+            }
+          }
+        }
+        ctx.putImageData(im,0,0);
+        if(maxX>=minX&&maxY>=minY){
+          const pad=6;
+          const sx=Math.max(0,minX-pad),sy=Math.max(0,minY-pad);
+          const sw=Math.min(w-sx,(maxX-minX+1)+pad*2);
+          const sh=Math.min(h-sy,(maxY-minY+1)+pad*2);
+          const out=document.createElement('canvas');
+          out.width=sw;out.height=sh;
+          out.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);
+          resolve(out.toDataURL('image/png'));
+          return;
+        }
+        resolve(c.toDataURL('image/png'));
+      }catch(_){resolve(dataUrl)}
+    };
+    img.onerror=()=>resolve(dataUrl);
+    img.src=dataUrl;
+  });
+}
+
 function bindFileInput(id,isImage,which){
   const input=document.getElementById(id);
   const box=document.querySelector('[data-box="'+id+'"]');
@@ -385,9 +465,10 @@ function bindFileInput(id,isImage,which){
     }
     if(isImage&&previewEl){
       const reader=new FileReader();
-      reader.onload=()=>{
-        if(which==='photo') photoData=reader.result; else signData=reader.result;
-        previewEl.querySelector('img').src=reader.result;
+      reader.onload=async ()=>{
+        const finalUrl=which==='sign'?(await cleanSignatureImage(reader.result)):reader.result;
+        if(which==='photo') photoData=finalUrl; else signData=finalUrl;
+        previewEl.querySelector('img').src=finalUrl;
         previewEl.style.display='block';
       };
       reader.readAsDataURL(file);
@@ -551,34 +632,33 @@ const undertakings=[
 'I have read the prospectus and understood the rules and regulations of the organization regarding the CMS & ED courses and I will follow the same rules & regulations and others as and when changed by the organization.'
 ];
 
-function buildFormFPage(copyTitle){
+function buildFormFBlock(copyTitle){
   const photoBox=photoData?'<img src="'+photoData+'" alt="Candidate photo">':'<span>Passport Size<br>Photo</span>';
-  const signImg=signData?'<img class="sig-img" src="'+signData+'" alt="Candidate signature">':'<div style="height:32px"></div>';
+  const signImg=signData?'<img class="sig-img" src="'+signData+'" alt="Candidate signature">':'<div style="height:22px"></div>';
   const sessionLabel=(val('session').replace(' Session','')+' '+val('year')).trim();
   const qual=val('qualification');
   const lastExam=qual.includes('Graduation')?'GRADUATION':qual.includes('12th')?'12TH (HS)':qual.includes('10th')?'10TH (MADHYAMIK)':'';
   const lastBoard=(val('board_last')||(qual.includes('12th')?val('board_12'):val('board_10'))).toUpperCase();
   const lastYear=(val('year_last')||(qual.includes('12th')?val('year_12'):val('year_10'))).toUpperCase();
   const addrTop=[val('address'),val('village'),val('post_office'),val('via'),val('district'),val('state'),val('pin')].filter(Boolean).join(', ').toUpperCase();
-  return `<section class="doc-page">
+  return `<div class="formf-block">
     <div class="formf-top"><span>${esc(copyTitle)}</span><span>Registration Form</span><span>FORM-F</span></div>
     <div class="formf-head">
-      <div class="office-use"><b>For Office Use:</b>MPD No. ${esc(val('mpd')||'……………………')}<br>Date: …………………</div>
+      <div class="office-use"><b>For Office Use:</b>MPD No. ${esc(val('mpd')||'………………')}<br>Date: ……………</div>
       <div class="formf-center">
         <img src="${irmaLogoData}" alt="IRMA logo">
         <h2>Indian Rural Medical Association</h2>
-        <p>226 B.B. Ganguly Street. Kolkata-700012</p>
-        <p>Centre No 67.</p>
+        <p>226 B.B. Ganguly Street. Kolkata-700012 · Centre No 67.</p>
         <p>Session - ${esc(sessionLabel)}</p>
       </div>
       <div class="formf-right">
-        <div class="office-use"><b>For Office Use:</b>MPD No. ${esc(val('mpd')||'……………………')}<br>Date: …………………</div>
+        <div class="office-use"><b>For Office Use:</b>MPD No. ${esc(val('mpd')||'………………')}<br>Date: ……………</div>
         <div class="doc-photo-box">${photoBox}</div>
       </div>
     </div>
     <p class="block-note">Must fill in BLOCK LETTERS</p>
-    <table class="form-tbl">
-      <colgroup><col style="width:26px"><col style="width:132px"><col><col style="width:76px"><col><col style="width:62px"><col></colgroup>
+    <table class="form-tbl formf-tbl">
+      <colgroup><col style="width:24px"><col style="width:128px"><col><col style="width:72px"><col><col style="width:58px"><col></colgroup>
       <tr><td class="no-col">1.</td><td class="lbl">Name of the Candidate</td><td class="val" colspan="5">${upper('name')}</td></tr>
       <tr><td class="no-col">2.</td><td class="lbl">Father’s/husband’s Name</td><td class="val" colspan="5">${upper('guardian')}</td></tr>
       <tr><td class="no-col" rowspan="3">3.</td><td class="lbl">Permanent address</td><td class="val" colspan="5">${esc(addrTop)}</td></tr>
@@ -589,16 +669,16 @@ function buildFormFPage(copyTitle){
       <tr><td class="lbl">District</td><td class="val">${upper('district')}</td><td class="lbl">State</td><td class="val">${upper('state')}</td><td class="lbl">PIN Code</td><td class="val">${upper('pin')}</td></tr>
       <tr><td class="no-col">5.</td><td class="lbl">Sex (Male/Female)</td><td class="val" colspan="2">${upper('sex')}</td><td class="lbl" colspan="2">6. Date of Birth</td><td class="val">${esc(val('dob'))}</td></tr>
       <tr><td class="no-col">7.</td><td class="lbl">The special mark of Identification</td><td class="val" colspan="5">${upper('identification')||'—'}</td></tr>
-      <tr><td class="no-col">8.</td><td class="lbl">Specimen signature</td><td class="val" colspan="5" style="height:44px">${signData?'<img class="sig-img" style="margin:0;height:34px" src="'+signData+'" alt="Specimen signature">':''}</td></tr>
+      <tr><td class="no-col">8.</td><td class="lbl">Specimen signature</td><td class="val sig-cell" colspan="5">${signData?'<img class="sig-img" src="'+signData+'" alt="Specimen signature">':''}</td></tr>
       <tr><td class="no-col" rowspan="2">9.</td><td class="lbl" colspan="2">Academic Qualification (Last Passed): (a) Examination</td><td class="val" colspan="4">${esc(lastExam||val('qualification').toUpperCase())}</td></tr>
       <tr><td class="lbl">(b) Board / University</td><td class="val" colspan="2">${esc(lastBoard||'—')}</td><td class="lbl" colspan="2">(c) Year of Passing</td><td class="val">${esc(lastYear||'—')}</td></tr>
     </table>
     <div class="formf-sign-grid">
-      <div class="formf-sign-cell"><div style="height:40px"></div><div class="sig-line">Signature of Centre Organiser<br>With office Seal</div></div>
-      <div class="formf-sign-cell" style="padding-bottom:6px">Date: ${esc(val('application_date'))}</div>
+      <div class="formf-sign-cell"><div style="height:22px"></div><div class="sig-line">Signature of Centre Organiser With office Seal</div></div>
+      <div class="formf-sign-cell" style="padding-bottom:3px">Date: ${esc(val('application_date'))}</div>
       <div class="formf-sign-cell">${signImg}<div class="sig-line">Signature of the Candidate</div></div>
     </div>
-  </section>`;
+  </div>`;
 }
 
 function makePages(){
@@ -687,10 +767,13 @@ function makePages(){
     </div>
   </section>`;
 
-  const page3=buildFormFPage('HEAD OFFICE COPY');
-  const page4=buildFormFPage('ORGANISERS’ COPY');
+  const page3=`<section class="doc-page">
+    ${buildFormFBlock('HEAD OFFICE COPY')}
+    <div class="formf-divider"></div>
+    ${buildFormFBlock('ORGANISERS’ COPY')}
+  </section>`;
 
-  const page5=`<section class="doc-page">
+  const page4=`<section class="doc-page">
     <div class="formb-header">
       <div class="logos">
         <img src="${rihtLogoData}" alt="RIHT logo">
@@ -715,7 +798,7 @@ function makePages(){
     </div>
   </section>`;
 
-  return [page1,page2,page3,page4,page5];
+  return [page1,page2,page3,page4];
 }
 
 function makeDocs(){return makePages().join('')}
@@ -852,7 +935,7 @@ form.addEventListener('submit',async e=>{
   document.getElementById('printArea').innerHTML=pagesHtml.join('');
   const btn=form.querySelector('[type=submit]');
   btn.disabled=true;
-  btn.textContent='Preparing 5-Page PDF…';
+  btn.textContent='Preparing 4-Page PDF…';
   try{
     if(!window.html2pdf) throw new Error('PDF library unavailable');
     const filename='RIHT-Admission-'+(val('name').trim().replace(/[^a-z0-9]+/gi,'-')||'Student')+'.pdf';
@@ -904,7 +987,7 @@ form.addEventListener('submit',async e=>{
     pdf.save(filename);
     const waUrl='https://wa.me/916297193609?text='+encodeURIComponent('Hello Rabindra Institute for Health Training, I have completed my online admission form for '+val('name')+'. I am attaching my admission PDF and the required documents.');
     window.open(waUrl,'_blank','noopener');
-    showStatus('5-page PDF downloaded. Please attach the PDF and selected document files in WhatsApp and send them to 6297193609.','success',waUrl);
+    showStatus('4-page PDF downloaded. Please attach the PDF and selected document files in WhatsApp and send them to 6297193609.','success',waUrl);
   }catch(err){
     showStatus('Automatic PDF download could not run. Please tap "Preview PDF" and choose Print / Save as PDF.','error');
     console.error(err);
