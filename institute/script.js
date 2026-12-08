@@ -236,24 +236,49 @@ const lightboxPrev = document.querySelector("#lightbox-prev");
 const lightboxNext = document.querySelector("#lightbox-next");
 const lightboxCounter = document.querySelector("#lightbox-counter");
 const galleryItems = [...document.querySelectorAll("#gallery-grid [data-image]")];
+const certItems = [...document.querySelectorAll("#cert-grid [data-cert-image]")];
+let activeLightboxList = galleryItems;
 let lightboxIndex = 0;
 
 const showLightboxIndex = (index) => {
-  if (!galleryItems.length || !lightboxImage) return;
-  lightboxIndex = (index + galleryItems.length) % galleryItems.length;
-  const item = galleryItems[lightboxIndex];
-  lightboxImage.src = item.dataset.image;
-  lightboxImage.alt = item.querySelector("img")?.alt || "Expanded gallery image";
-  if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${galleryItems.length}`;
+  if (!activeLightboxList.length || !lightboxImage) return;
+  lightboxIndex = (index + activeLightboxList.length) % activeLightboxList.length;
+  const item = activeLightboxList[lightboxIndex];
+  const src = item.dataset.image || item.dataset.certImage;
+  const alt = item.dataset.certTitle || item.querySelector("img")?.alt || "Expanded image";
+  lightboxImage.src = src;
+  lightboxImage.alt = alt;
+  if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${activeLightboxList.length}`;
 };
 
 document.querySelector("#gallery-grid")?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-image]");
   if (!button || !lightbox) return;
+  activeLightboxList = galleryItems;
   const idx = galleryItems.indexOf(button);
   showLightboxIndex(idx >= 0 ? idx : 0);
   lightbox.showModal();
 });
+
+document.querySelector("#cert-grid")?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-cert-image]");
+  if (!button || !lightbox) return;
+  activeLightboxList = certItems;
+  const idx = certItems.indexOf(button);
+  showLightboxIndex(idx >= 0 ? idx : 0);
+  lightbox.showModal();
+});
+
+document.querySelector(".affiliation-grid")?.addEventListener("click", (event) => {
+  const button = event.target.closest(".aff-cert-btn[data-cert-image]");
+  if (!button || !lightbox) return;
+  activeLightboxList = certItems;
+  const targetSrc = button.dataset.certImage;
+  const idx = certItems.findIndex((c) => c.dataset.certImage === targetSrc);
+  showLightboxIndex(idx >= 0 ? idx : 0);
+  lightbox.showModal();
+});
+
 lightboxPrev?.addEventListener("click", () => showLightboxIndex(lightboxIndex - 1));
 lightboxNext?.addEventListener("click", () => showLightboxIndex(lightboxIndex + 1));
 lightboxClose?.addEventListener("click", () => lightbox?.close());
@@ -275,7 +300,7 @@ lightbox?.addEventListener("touchend", (e) => {
 
 
 // Premium scroll reveals and subtle 3D card interaction
-const revealTargets=document.querySelectorAll('.section-heading,.statement-card,.course-card,.reason-photo,.feature-list li,.affiliation-grid article,.gallery-item,.admission-copy,.enquiry-form,.footer-grid > div');
+const revealTargets=document.querySelectorAll('.section-heading,.statement-card,.course-card,.reason-photo,.feature-list li,.affiliation-grid article,.cert-card,.gallery-item,.admission-copy,.enquiry-form,.footer-grid > div');
 revealTargets.forEach((element,index)=>{element.classList.add('reveal-on-scroll');element.style.transitionDelay=((index%5)*45)+'ms'});
 if('IntersectionObserver' in window){
   const revealObserver=new IntersectionObserver((entries,observer)=>{

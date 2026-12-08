@@ -1031,3 +1031,24 @@ nav a{transition:color .25s ease,background .25s ease,transform .25s ease}
 @media (prefers-reduced-motion: reduce) {
   .scroll-progress, .course-card-enter, nav.open { animation: none !important; transition: none !important; }
 }
+
+/* Official Certificates, Registrations & Awards Showcase */
+.aff-cert-btn{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:7px 12px;border:1px solid rgba(8,165,200,.35);border-radius:999px;background:var(--cyan-soft);color:var(--navy);font-size:.74rem;font-weight:800;cursor:pointer;align-self:flex-start;transition:background .18s ease,color .18s ease}
+.aff-cert-btn:hover,.aff-cert-btn:focus-visible{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.cert-showcase{margin-top:54px;padding-top:42px;border-top:1px solid var(--line)}
+.cert-head{text-align:center;max-width:680px;margin:0 auto 28px}
+.cert-head .eyebrow{margin-bottom:10px}
+.cert-head h3{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;color:var(--ink)}
+.cert-head p:last-child{margin:0;color:var(--muted);font-size:.92rem}
+.cert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cert-card{display:flex;flex-direction:column;text-align:left;padding:12px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px rgba(5,22,49,.06);cursor:zoom-in;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.cert-card:hover,.cert-card:focus-visible{transform:translateY(-4px);border-color:rgba(8,165,200,.55);box-shadow:0 18px 40px rgba(5,22,49,.12)}
+.cert-thumb{width:100%;aspect-ratio:4/3;background:#f8fbfd;border:1px solid #e6eff4;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px}
+.cert-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.cert-meta{padding:11px 4px 2px;display:grid;gap:4px}
+.cert-tag{display:inline-block;width:max-content;max-width:100%;padding:3px 8px;border-radius:999px;background:var(--cyan-soft);color:#06748f;font-size:.66rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+.cert-meta strong{font-size:.9rem;line-height:1.3;color:var(--ink)}
+.cert-meta small{font-size:.73rem;color:var(--muted);font-weight:650;overflow-wrap:anywhere}
+@media(max-width:1000px){.cert-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){.cert-showcase{margin-top:38px;padding-top:32px}.cert-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cert-card{padding:9px;border-radius:14px}.cert-meta strong{font-size:.82rem}}
+@media(max-width:420px){.cert-grid{grid-template-columns:1fr}}
