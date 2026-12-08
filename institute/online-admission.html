@@ -966,16 +966,17 @@ async function generateWordDocx(){
     loadImageForDocx(signData,130,34)
   ]);
 
+  const W=10586;
   const noBorder={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};
   const noBorders={top:noBorder,bottom:noBorder,left:noBorder,right:noBorder,insideHorizontal:noBorder,insideVertical:noBorder};
   const thinBorder={style:D.BorderStyle.SINGLE,size:6,color:'222222'};
   const boxBorders={top:thinBorder,bottom:thinBorder,left:thinBorder,right:thinBorder};
   const gridBorders={top:thinBorder,bottom:thinBorder,left:thinBorder,right:thinBorder,insideHorizontal:thinBorder,insideVertical:thinBorder};
 
-  const t=(text,opts={})=>new D.TextRun({text:String(text??''),font:'Arial',size:opts.size||18,bold:!!opts.bold,italics:!!opts.italics,underline:opts.underline?{}:undefined,color:opts.color||'111111'});
+  const t=(text,opts={})=>new D.TextRun({text:String(text??''),font:'Arial',size:opts.size||16,bold:!!opts.bold,italics:!!opts.italics,underline:opts.underline?{}:undefined,color:opts.color||'111111'});
   const p=(runs,opts={})=>new D.Paragraph({
     alignment:opts.align||D.AlignmentType.LEFT,
-    spacing:{before:opts.before??20,after:opts.after??20,line:opts.line||240},
+    spacing:{before:opts.before??10,after:opts.after??10,line:opts.line||215},
     border:opts.border,
     children:Array.isArray(runs)?runs:[t(runs,opts)]
   });
@@ -984,10 +985,17 @@ async function generateWordDocx(){
     rowSpan:opts.rowSpan,
     width:opts.width?{size:opts.width,type:D.WidthType.DXA}:undefined,
     verticalAlign:opts.vAlign||D.VerticalAlign.CENTER,
-    margins:opts.margins||{top:35,bottom:35,left:70,right:70},
+    margins:opts.margins||{top:22,bottom:22,left:60,right:60},
     borders:opts.borders,
     shading:opts.fill?{fill:opts.fill,type:D.ShadingType.CLEAR}:undefined,
     children:Array.isArray(children)?children:[p(children,opts.textOpts||{})]
+  });
+  const fixedTable=(cols,rows,borders)=>new D.Table({
+    width:{size:cols.reduce((a,b)=>a+b,0),type:D.WidthType.DXA},
+    columnWidths:cols,
+    layout:D.TableLayoutType.FIXED,
+    borders,
+    rows
   });
   const imgRun=(imgObj,maxW,maxH)=>{
     if(!imgObj) return null;
@@ -998,81 +1006,67 @@ async function generateWordDocx(){
   const sessionUpper=(val('session').replace(' Session','')+' '+val('year')).trim().toUpperCase();
   const sessionNorm=(val('session').replace(' Session','')+' '+val('year')).trim();
   const addrLine=val('address')||'';
-  const addrFull=[val('address'),val('village'),val('post_office'),val('via'),val('district'),val('state'),val('pin')].filter(Boolean).join(', ').toUpperCase();
   const qual=val('qualification');
   const lastExam=qual.includes('Graduation')?'GRADUATION':qual.includes('12th')?'12TH (HS)':qual.includes('10th')?'10TH (MADHYAMIK)':'';
   const lastBoard=(val('board_last')||(qual.includes('12th')?val('board_12'):val('board_10'))).toUpperCase();
   const lastYear=(val('year_last')||(qual.includes('12th')?val('year_12'):val('year_10'))).toUpperCase();
 
   // ================= PAGE 1: ADMISSION FORM =================
-  const p1Top=new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:noBorders,
-    rows:[new D.TableRow({children:[
-      cell('Admission Form',{borders:noBorders,textOpts:{bold:true,size:18}}),
-      cell('Centre - 67',{borders:noBorders,textOpts:{bold:true,size:18,align:D.AlignmentType.RIGHT}})
-    ]})]
-  });
+  const p1Top=fixedTable([5293,5293],[new D.TableRow({children:[
+    cell('Admission Form',{width:5293,borders:noBorders,margins:{top:0,bottom:20,left:0,right:0},textOpts:{bold:true,size:17}}),
+    cell('Centre - 67',{width:5293,borders:noBorders,margins:{top:0,bottom:20,left:0,right:0},textOpts:{bold:true,size:17,align:D.AlignmentType.RIGHT}})
+  ]})],noBorders);
 
-  const p1Header=new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:noBorders,
-    rows:[new D.TableRow({children:[
-      cell(rihtImg?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(rihtImg,68,68)]})]:'',{width:1400,borders:noBorders}),
-      cell([
-        p('RABINDRA INSTITUTE FOR HEALTH TRAINING',{align:D.AlignmentType.CENTER,bold:true,size:26,color:'0F2447',before:0,after:20}),
-        p('Register under MSME, NITI AAYOG & NCS Govt. of India, ISO 9001: 2015 Certified Training Centre',{align:D.AlignmentType.CENTER,bold:true,size:14,before:0,after:20}),
-        p('Authorised Centre of',{align:D.AlignmentType.CENTER,size:15,before:20,after:10}),
-        p('INDIAN RURAL MEDICAL ASSOCIATION',{align:D.AlignmentType.CENTER,bold:true,size:20,color:'9B1C1C',before:0,after:10}),
-        p('226 B.B. Ganguly Street, Kolkata - 700 012',{align:D.AlignmentType.CENTER,size:15,before:0,after:10}),
-        p('Under the Guideline Policy of W.H.O, Unicef and Govt. of India',{align:D.AlignmentType.CENTER,size:15,before:0,after:0})
-      ],{borders:noBorders}),
-      cell(candPhoto?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candPhoto,76,94)]})]:'Affix Passport Size Photo',{width:1650,borders:boxBorders,textOpts:{align:D.AlignmentType.CENTER,size:14,color:'555555'}})
-    ]})]
-  });
+  const p1Header=fixedTable([1350,7686,1550],[new D.TableRow({children:[
+    cell(rihtImg?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(rihtImg,62,62)]})]:'',{width:1350,borders:noBorders,margins:{top:0,bottom:0,left:0,right:40}}),
+    cell([
+      p('RABINDRA INSTITUTE FOR HEALTH TRAINING',{align:D.AlignmentType.CENTER,bold:true,size:24,color:'0F2447',before:0,after:10,line:220}),
+      p('Register under MSME, NITI AAYOG & NCS Govt. of India, ISO 9001: 2015 Certified Training Centre',{align:D.AlignmentType.CENTER,bold:true,size:13,before:0,after:10,line:195}),
+      p('Authorised Centre of',{align:D.AlignmentType.CENTER,size:14,before:10,after:5,line:195}),
+      p('INDIAN RURAL MEDICAL ASSOCIATION',{align:D.AlignmentType.CENTER,bold:true,size:19,color:'9B1C1C',before:0,after:5,line:210}),
+      p('226 B.B. Ganguly Street, Kolkata - 700 012',{align:D.AlignmentType.CENTER,size:14,before:0,after:5,line:195}),
+      p('Under the Guideline Policy of W.H.O, Unicef and Govt. of India',{align:D.AlignmentType.CENTER,size:14,before:0,after:0,line:195})
+    ],{width:7686,borders:noBorders,margins:{top:0,bottom:0,left:30,right:30}}),
+    cell(candPhoto?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candPhoto,72,88)]})]:'Affix Passport Size Photo',{width:1550,borders:boxBorders,textOpts:{align:D.AlignmentType.CENTER,size:13,color:'555555'}})
+  ]})],noBorders);
 
   const p1Session=p('Session – '+sessionUpper,{
-    align:D.AlignmentType.CENTER,bold:true,size:20,before:60,after:60,
+    align:D.AlignmentType.CENTER,bold:true,size:18,before:40,after:40,line:210,
     border:{top:thinBorder,bottom:thinBorder}
   });
 
-  const acadSubTable=new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:gridBorders,
-    rows:[
-      new D.TableRow({children:[
-        cell('EXAMINE PASSED',{fill:'F1F5F9',textOpts:{bold:true,size:15,align:D.AlignmentType.CENTER}}),
-        cell('NAME OF BOARD / COUNCIL / UNIVERSITY / ANY OTHER',{fill:'F1F5F9',textOpts:{bold:true,size:15,align:D.AlignmentType.CENTER}}),
-        cell('MARKS OBTAIN',{fill:'F1F5F9',textOpts:{bold:true,size:15,align:D.AlignmentType.CENTER}}),
-        cell('YEAR OF PASSING',{fill:'F1F5F9',textOpts:{bold:true,size:15,align:D.AlignmentType.CENTER}})
-      ]}),
-      new D.TableRow({children:[cell('10th',{textOpts:{bold:true,size:15}}),cell(val('board_10')||'—',{textOpts:{size:15}}),cell(val('marks_10')||'—',{textOpts:{size:15}}),cell(val('year_10')||'—',{textOpts:{size:15}})]}),
-      new D.TableRow({children:[cell('12th',{textOpts:{bold:true,size:15}}),cell(val('board_12')||'—',{textOpts:{size:15}}),cell(val('marks_12')||'—',{textOpts:{size:15}}),cell(val('year_12')||'—',{textOpts:{size:15}})]}),
-      new D.TableRow({children:[cell('Last Qualification',{textOpts:{bold:true,size:15}}),cell(val('board_last')||'—',{textOpts:{size:15}}),cell(val('marks_last')||'—',{textOpts:{size:15}}),cell(val('year_last')||'—',{textOpts:{size:15}})]})
-    ]
-  });
+  const acadCols=[1600,4926,1700,1700];
+  const acadSubTable=fixedTable(acadCols,[
+    new D.TableRow({children:[
+      cell('EXAMINE PASSED',{width:1600,fill:'F1F5F9',margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),
+      cell('NAME OF BOARD / COUNCIL / UNIVERSITY / ANY OTHER',{width:4926,fill:'F1F5F9',margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),
+      cell('MARKS OBTAIN',{width:1700,fill:'F1F5F9',margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),
+      cell('YEAR OF PASSING',{width:1700,fill:'F1F5F9',margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}})
+    ]}),
+    new D.TableRow({children:[cell('10th',{width:1600,margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14}}),cell(val('board_10')||'—',{width:4926,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}}),cell(val('marks_10')||'—',{width:1700,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}}),cell(val('year_10')||'—',{width:1700,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}})]}),
+    new D.TableRow({children:[cell('12th',{width:1600,margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14}}),cell(val('board_12')||'—',{width:4926,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}}),cell(val('marks_12')||'—',{width:1700,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}}),cell(val('year_12')||'—',{width:1700,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}})]}),
+    new D.TableRow({children:[cell('Last Qualification',{width:1600,margins:{top:16,bottom:16,left:40,right:40},textOpts:{bold:true,size:14}}),cell(val('board_last')||'—',{width:4926,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}}),cell(val('marks_last')||'—',{width:1700,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}}),cell(val('year_last')||'—',{width:1700,margins:{top:16,bottom:16,left:40,right:40},textOpts:{size:14}})]})
+  ],gridBorders);
 
-  const p1Table=new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:gridBorders,
-    rows:[
-      new D.TableRow({children:[cell('',{width:460}),cell('Course Name',{width:2200,textOpts:{bold:true,size:17}}),cell(': '+val('course'),{colSpan:4,textOpts:{bold:true,size:17}})]}),
-      new D.TableRow({children:[cell('1.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Name of the Candidate',{textOpts:{bold:true,size:17}}),cell(val('name'),{colSpan:4,textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('2.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Father’s/Husband’s Name',{textOpts:{bold:true,size:17}}),cell(val('guardian'),{colSpan:4,textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('3.',{rowSpan:3,textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Address Line 1',{textOpts:{bold:true,size:17}}),cell(addrLine,{colSpan:4,textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('Village / City',{textOpts:{bold:true,size:17}}),cell(val('village')||'—',{textOpts:{size:17}}),cell('Post Office',{colSpan:2,textOpts:{bold:true,size:17}}),cell(val('post_office')||'—',{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('District',{textOpts:{bold:true,size:17}}),cell(val('district')||'—',{textOpts:{size:17}}),cell('State / Pin',{colSpan:2,textOpts:{bold:true,size:17}}),cell([val('state'),val('pin')].filter(Boolean).join(' - ')||'—',{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('4.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Sex',{textOpts:{bold:true,size:17}}),cell(val('sex'),{textOpts:{size:17}}),cell('5.',{width:460,textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Marital Status',{width:2000,textOpts:{bold:true,size:17}}),cell(val('marital'),{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('6.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Blood Group',{textOpts:{bold:true,size:17}}),cell(val('blood')||'—',{textOpts:{size:17}}),cell('7.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Date of Birth',{textOpts:{bold:true,size:17}}),cell(val('dob'),{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('8.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('AADHAAR No',{textOpts:{bold:true,size:17}}),cell(val('aadhaar'),{textOpts:{size:17}}),cell('9.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Academic Qualification',{textOpts:{bold:true,size:17}}),cell(val('qualification'),{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('10.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Mode of Training',{textOpts:{bold:true,size:17}}),cell(val('mode'),{textOpts:{size:17}}),cell('11.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Occupation',{textOpts:{bold:true,size:17}}),cell(val('occupation')||'—',{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('12.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Nationality',{textOpts:{bold:true,size:17}}),cell(val('nationality')||'INDIAN',{textOpts:{size:17}}),cell('13.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Religion',{textOpts:{bold:true,size:17}}),cell(val('religion')||'—',{textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('14.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Language',{textOpts:{bold:true,size:17}}),cell(val('language')+'  (Bengali / English / Hindi)',{colSpan:4,textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('15.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell([p('Academic records details: (Attach certificate photocopy)',{bold:true,size:16,after:40}),acadSubTable],{colSpan:5})]}),
-      new D.TableRow({children:[cell('16.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Personal Contact number (W)',{textOpts:{bold:true,size:17}}),cell(val('phone'),{colSpan:4,textOpts:{size:17}})]}),
-      new D.TableRow({children:[cell('17.',{textOpts:{bold:true,size:17,align:D.AlignmentType.CENTER}}),cell('Email id',{textOpts:{bold:true,size:17}}),cell(val('email')||'—',{colSpan:4,textOpts:{size:17}})]})
-    ]
-  });
+  const p1Cols=[440,2140,2713,440,1950,2903];
+  const p1M={top:18,bottom:18,left:55,right:55};
+  const p1Table=fixedTable(p1Cols,[
+    new D.TableRow({children:[cell('',{width:440,margins:p1M}),cell('Course Name',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(': '+val('course'),{colSpan:4,width:8006,margins:p1M,textOpts:{bold:true,size:16}})]}),
+    new D.TableRow({children:[cell('1.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Name of the Candidate',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('name'),{colSpan:4,width:8006,margins:p1M,textOpts:{bold:true,size:16}})]}),
+    new D.TableRow({children:[cell('2.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Father’s/Husband’s Name',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('guardian'),{colSpan:4,width:8006,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('3.',{rowSpan:3,width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Address Line 1',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(addrLine,{colSpan:4,width:8006,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('Village / City',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('village')||'—',{width:2713,margins:p1M,textOpts:{size:16}}),cell('Post Office',{colSpan:2,width:2390,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('post_office')||'—',{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('District',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('district')||'—',{width:2713,margins:p1M,textOpts:{size:16}}),cell('State / Pin',{colSpan:2,width:2390,margins:p1M,textOpts:{bold:true,size:16}}),cell([val('state'),val('pin')].filter(Boolean).join(' - ')||'—',{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('4.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Sex',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('sex'),{width:2713,margins:p1M,textOpts:{size:16}}),cell('5.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Marital Status',{width:1950,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('marital'),{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('6.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Blood Group',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('blood')||'—',{width:2713,margins:p1M,textOpts:{size:16}}),cell('7.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Date of Birth',{width:1950,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('dob'),{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('8.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('AADHAAR No',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('aadhaar'),{width:2713,margins:p1M,textOpts:{size:16}}),cell('9.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Academic Qualification',{width:1950,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('qualification'),{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('10.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Mode of Training',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('mode'),{width:2713,margins:p1M,textOpts:{size:16}}),cell('11.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Occupation',{width:1950,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('occupation')||'—',{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('12.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Nationality',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('nationality')||'INDIAN',{width:2713,margins:p1M,textOpts:{size:16}}),cell('13.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Religion',{width:1950,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('religion')||'—',{width:2903,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('14.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Language',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('language')+'  (Bengali / English / Hindi)',{colSpan:4,width:8006,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('15.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell([p('Academic records details: (Attach certificate photocopy)',{bold:true,size:15,before:0,after:25,line:195}),acadSubTable],{colSpan:5,width:10146,margins:p1M})]}),
+    new D.TableRow({children:[cell('16.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Personal Contact number (W)',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('phone'),{colSpan:4,width:8006,margins:p1M,textOpts:{size:16}})]}),
+    new D.TableRow({children:[cell('17.',{width:440,margins:p1M,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),cell('Email id',{width:2140,margins:p1M,textOpts:{bold:true,size:16}}),cell(val('email')||'—',{colSpan:4,width:8006,margins:p1M,textOpts:{size:16}})]})
+  ],gridBorders);
 
   const enclosures=[
     'Photocopy of Mark Sheet duly attested by Gazetted Officer and Programme coordinator.',
@@ -1083,95 +1077,71 @@ async function generateWordDocx(){
   ];
 
   // ================= PAGE 2: DECLARATION & REFUND POLICY =================
-  const makeSigRow=(showPlace)=>new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:noBorders,
-    rows:[new D.TableRow({children:[
-      cell(showPlace?[p('Date : '+val('application_date'),{bold:true,size:17}),p('Place:- '+val('place'),{bold:true,size:17})]:'Date: '+val('application_date'),{borders:noBorders,textOpts:{bold:true,size:17}}),
-      cell([
-        candSign?new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candSign,120,32)]}):p('',{after:220}),
-        p('Full signature of Candidate',{align:D.AlignmentType.CENTER,bold:true,size:17,border:{top:thinBorder}})
-      ],{width:3200,borders:noBorders})
-    ]})]
-  });
+  const makeSigRow=(showPlace)=>fixedTable([7386,3200],[new D.TableRow({children:[
+    cell(showPlace?[p('Date : '+val('application_date'),{bold:true,size:17}),p('Place:- '+val('place'),{bold:true,size:17})]:'Date: '+val('application_date'),{width:7386,borders:noBorders,textOpts:{bold:true,size:17}}),
+    cell([
+      candSign?new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candSign,120,32)]}):p('',{after:220}),
+      p('Full signature of Candidate',{align:D.AlignmentType.CENTER,bold:true,size:17,border:{top:thinBorder}})
+    ],{width:3200,borders:noBorders})
+  ]})],noBorders);
 
   // ================= PAGE 3: COMBINED 1-PAGE FORM-F (HEAD OFFICE + ORGANISERS) =================
   const buildWordFormF=(copyTitle)=>{
-    const topStrip=new D.Table({
-      width:{size:100,type:D.WidthType.PERCENTAGE},
-      borders:{top:noBorder,bottom:thinBorder,left:noBorder,right:noBorder,insideVertical:noBorder},
-      rows:[new D.TableRow({children:[
-        cell(copyTitle,{borders:noBorders,textOpts:{bold:true,size:16}}),
-        cell('Registration Form',{borders:noBorders,textOpts:{bold:true,size:16,align:D.AlignmentType.CENTER}}),
-        cell('FORM-F',{borders:noBorders,textOpts:{bold:true,size:16,align:D.AlignmentType.RIGHT}})
-      ]})]
-    });
-    const fHead=new D.Table({
-      width:{size:100,type:D.WidthType.PERCENTAGE},
-      borders:noBorders,
-      rows:[new D.TableRow({children:[
-        cell([
-          p('For Office Use:',{bold:true,underline:true,size:13,before:0,after:10}),
-          p('MPD No. '+(val('mpd')||'……………'),{size:13,before:0,after:10}),
-          p('Date: ……………',{size:13,before:0,after:0})
-        ],{width:2300,borders:boxBorders,margins:{top:25,bottom:25,left:50,right:50}}),
-        cell([
-          irmaImg?new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0,after:10},children:[imgRun(irmaImg,34,34)]}):p('',{after:0}),
-          p('Indian Rural Medical Association',{align:D.AlignmentType.CENTER,bold:true,size:18,color:'9B1C1C',before:0,after:10}),
-          p('226 B.B. Ganguly Street. Kolkata-700012 · Centre No 67.',{align:D.AlignmentType.CENTER,bold:true,size:13,before:0,after:10}),
-          p('Session - '+sessionNorm,{align:D.AlignmentType.CENTER,bold:true,size:13,before:0,after:0})
-        ],{borders:noBorders}),
-        cell([
-          new D.Table({
-            width:{size:100,type:D.WidthType.PERCENTAGE},
-            borders:boxBorders,
-            rows:[new D.TableRow({children:[cell([
-              p('For Office Use:',{bold:true,underline:true,size:13,before:0,after:10}),
-              p('MPD No. '+(val('mpd')||'……………'),{size:13,before:0,after:10}),
-              p('Date: ……………',{size:13,before:0,after:0})
-            ],{borders:noBorders,margins:{top:20,bottom:20,left:45,right:45}})]})]
-          }),
-          new D.Table({
-            width:{size:1100,type:D.WidthType.DXA},
-            borders:boxBorders,
-            rows:[new D.TableRow({children:[cell(candPhoto?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candPhoto,48,58)]})]:'Passport Photo',{borders:noBorders,textOpts:{align:D.AlignmentType.CENTER,size:12,color:'555555'}})]})]
-          })
-        ],{width:2300,borders:noBorders,margins:{top:0,bottom:0,left:0,right:0}})
-      ]})]
-    });
-    const m={top:16,bottom:16,left:45,right:45};
-    const fTbl=new D.Table({
-      width:{size:100,type:D.WidthType.PERCENTAGE},
-      borders:gridBorders,
-      rows:[
-        new D.TableRow({children:[cell('1.',{width:400,margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Name of the Candidate',{width:2050,margins:m,textOpts:{bold:true,size:14}}),cell(val('name').toUpperCase(),{colSpan:5,margins:m,textOpts:{bold:true,size:14}})]}),
-        new D.TableRow({children:[cell('2.',{margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Father’s/husband’s Name',{margins:m,textOpts:{bold:true,size:14}}),cell(val('guardian').toUpperCase(),{colSpan:5,margins:m,textOpts:{bold:true,size:14}})]}),
-        new D.TableRow({children:[cell('3.',{rowSpan:3,margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Permanent address',{margins:m,textOpts:{bold:true,size:14}}),cell(addrFull,{colSpan:5,margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('Village',{margins:m,textOpts:{bold:true,size:14}}),cell((val('village')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('Post Office',{margins:m,textOpts:{bold:true,size:14}}),cell((val('post_office')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('Via',{margins:m,textOpts:{bold:true,size:14}}),cell((val('via')||'').toUpperCase(),{margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('District',{margins:m,textOpts:{bold:true,size:14}}),cell((val('district')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('State',{margins:m,textOpts:{bold:true,size:14}}),cell((val('state')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('PIN Code',{margins:m,textOpts:{bold:true,size:14}}),cell((val('pin')||'').toUpperCase(),{margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('4.',{rowSpan:3,margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Correspondence address',{margins:m,textOpts:{bold:true,size:14}}),cell(addrFull||'DO',{colSpan:5,margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('Village',{margins:m,textOpts:{bold:true,size:14}}),cell((val('village')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('Post Office',{margins:m,textOpts:{bold:true,size:14}}),cell((val('post_office')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('Via',{margins:m,textOpts:{bold:true,size:14}}),cell((val('via')||'').toUpperCase(),{margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('District',{margins:m,textOpts:{bold:true,size:14}}),cell((val('district')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('State',{margins:m,textOpts:{bold:true,size:14}}),cell((val('state')||'').toUpperCase(),{margins:m,textOpts:{size:14}}),cell('PIN Code',{margins:m,textOpts:{bold:true,size:14}}),cell((val('pin')||'').toUpperCase(),{margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('5.',{margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Sex (Male/Female)',{margins:m,textOpts:{bold:true,size:14}}),cell(val('sex').toUpperCase(),{colSpan:2,margins:m,textOpts:{size:14}}),cell('6. Date of Birth',{colSpan:2,margins:m,textOpts:{bold:true,size:14}}),cell(val('dob'),{margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('7.',{margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('The special mark of Identification',{margins:m,textOpts:{bold:true,size:14}}),cell((val('identification')||'—').toUpperCase(),{colSpan:5,margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('8.',{margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Specimen signature',{margins:m,textOpts:{bold:true,size:14}}),cell(candSign?[new D.Paragraph({spacing:{before:0,after:0},children:[imgRun(candSign,96,22)]})]:'',{colSpan:5,margins:{top:10,bottom:10,left:45,right:45}})]}),
-        new D.TableRow({children:[cell('9.',{rowSpan:2,margins:m,textOpts:{bold:true,size:14,align:D.AlignmentType.CENTER}}),cell('Academic Qualification (Last Passed): (a) Examination',{colSpan:2,margins:m,textOpts:{bold:true,size:14}}),cell(lastExam||val('qualification').toUpperCase(),{colSpan:4,margins:m,textOpts:{size:14}})]}),
-        new D.TableRow({children:[cell('(b) Board / University',{margins:m,textOpts:{bold:true,size:14}}),cell(lastBoard||'—',{colSpan:2,margins:m,textOpts:{size:14}}),cell('(c) Year of Passing',{colSpan:2,margins:m,textOpts:{bold:true,size:14}}),cell(lastYear||'—',{margins:m,textOpts:{size:14}})]})
-      ]
-    });
-    const fSign=new D.Table({
-      width:{size:100,type:D.WidthType.PERCENTAGE},
-      borders:noBorders,
-      rows:[new D.TableRow({children:[
-        cell([p('',{after:140}),p('Signature of Centre Organiser With office Seal',{align:D.AlignmentType.CENTER,bold:true,size:14,border:{top:thinBorder}})],{borders:noBorders}),
-        cell('Date: '+val('application_date'),{borders:noBorders,textOpts:{align:D.AlignmentType.CENTER,bold:true,size:14}}),
-        cell([
-          candSign?new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0,after:10},children:[imgRun(candSign,96,22)]}):p('',{after:140}),
-          p('Signature of the Candidate',{align:D.AlignmentType.CENTER,bold:true,size:14,border:{top:thinBorder}})
-        ],{borders:noBorders})
-      ]})]
-    });
-    return [topStrip,fHead,p('MUST FILL IN BLOCK LETTERS',{align:D.AlignmentType.CENTER,bold:true,size:13,before:20,after:20}),fTbl,fSign];
+    const topStrip=fixedTable([3528,3530,3528],[new D.TableRow({children:[
+      cell(copyTitle,{width:3528,borders:noBorders,margins:{top:0,bottom:15,left:0,right:0},textOpts:{bold:true,size:15,line:190}}),
+      cell('Registration Form',{width:3530,borders:noBorders,margins:{top:0,bottom:15,left:0,right:0},textOpts:{bold:true,size:15,line:190,align:D.AlignmentType.CENTER}}),
+      cell('FORM-F',{width:3528,borders:noBorders,margins:{top:0,bottom:15,left:0,right:0},textOpts:{bold:true,size:15,line:190,align:D.AlignmentType.RIGHT}})
+    ]})],{top:noBorder,bottom:thinBorder,left:noBorder,right:noBorder,insideVertical:noBorder});
+
+    const fHead=fixedTable([2100,5186,2100,1200],[new D.TableRow({children:[
+      cell([
+        p('For Office Use:',{bold:true,underline:true,size:12,before:0,after:5,line:175}),
+        p('MPD No. '+(val('mpd')||'…………'),{size:12,before:0,after:5,line:175}),
+        p('Date: …………',{size:12,before:0,after:0,line:175})
+      ],{width:2100,borders:boxBorders,margins:{top:18,bottom:18,left:45,right:45}}),
+      cell([
+        irmaImg?new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0,after:5},children:[imgRun(irmaImg,30,30)]}):p('',{after:0}),
+        p('Indian Rural Medical Association',{align:D.AlignmentType.CENTER,bold:true,size:17,color:'9B1C1C',before:0,after:5,line:185}),
+        p('226 B.B. Ganguly Street. Kolkata-700012 · Centre No 67.',{align:D.AlignmentType.CENTER,bold:true,size:12,before:0,after:5,line:175}),
+        p('Session - '+sessionNorm,{align:D.AlignmentType.CENTER,bold:true,size:12,before:0,after:0,line:175})
+      ],{width:5186,borders:noBorders,margins:{top:0,bottom:0,left:30,right:30}}),
+      cell([
+        p('For Office Use:',{bold:true,underline:true,size:12,before:0,after:5,line:175}),
+        p('MPD No. '+(val('mpd')||'…………'),{size:12,before:0,after:5,line:175}),
+        p('Date: …………',{size:12,before:0,after:0,line:175})
+      ],{width:2100,borders:boxBorders,margins:{top:18,bottom:18,left:45,right:45}}),
+      cell(candPhoto?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candPhoto,44,54)]})]:'Passport Photo',{width:1200,borders:boxBorders,margins:{top:15,bottom:15,left:25,right:25},textOpts:{align:D.AlignmentType.CENTER,size:11,color:'555555',line:165}})
+    ]})],noBorders);
+
+    const fCols=[380,1750,1950,1150,1800,1050,2506];
+    const m={top:10,bottom:10,left:40,right:40};
+    const fTxt={size:13,line:180};
+    const fLbl={bold:true,size:13,line:180};
+    const fTbl=fixedTable(fCols,[
+      new D.TableRow({children:[cell('1.',{width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Name of the Candidate',{width:1750,margins:m,textOpts:fLbl}),cell(val('name').toUpperCase(),{colSpan:5,width:8456,margins:m,textOpts:{bold:true,size:13,line:180}})]}),
+      new D.TableRow({children:[cell('2.',{width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Father’s/husband’s Name',{width:1750,margins:m,textOpts:fLbl}),cell(val('guardian').toUpperCase(),{colSpan:5,width:8456,margins:m,textOpts:{bold:true,size:13,line:180}})]}),
+      new D.TableRow({children:[cell('3.',{rowSpan:3,width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Permanent address',{width:1750,margins:m,textOpts:fLbl}),cell(addrLine.toUpperCase(),{colSpan:5,width:8456,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('Village',{width:1750,margins:m,textOpts:fLbl}),cell((val('village')||'—').toUpperCase(),{width:1950,margins:m,textOpts:fTxt}),cell('Post Office',{width:1150,margins:m,textOpts:fLbl}),cell((val('post_office')||'—').toUpperCase(),{width:1800,margins:m,textOpts:fTxt}),cell('Via',{width:1050,margins:m,textOpts:fLbl}),cell((val('via')||'—').toUpperCase(),{width:2506,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('District',{width:1750,margins:m,textOpts:fLbl}),cell((val('district')||'—').toUpperCase(),{width:1950,margins:m,textOpts:fTxt}),cell('State',{width:1150,margins:m,textOpts:fLbl}),cell((val('state')||'—').toUpperCase(),{width:1800,margins:m,textOpts:fTxt}),cell('PIN Code',{width:1050,margins:m,textOpts:fLbl}),cell((val('pin')||'—').toUpperCase(),{width:2506,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('4.',{rowSpan:3,width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Correspondence address',{width:1750,margins:m,textOpts:fLbl}),cell((addrLine||'DO').toUpperCase(),{colSpan:5,width:8456,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('Village',{width:1750,margins:m,textOpts:fLbl}),cell((val('village')||'—').toUpperCase(),{width:1950,margins:m,textOpts:fTxt}),cell('Post Office',{width:1150,margins:m,textOpts:fLbl}),cell((val('post_office')||'—').toUpperCase(),{width:1800,margins:m,textOpts:fTxt}),cell('Via',{width:1050,margins:m,textOpts:fLbl}),cell((val('via')||'—').toUpperCase(),{width:2506,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('District',{width:1750,margins:m,textOpts:fLbl}),cell((val('district')||'—').toUpperCase(),{width:1950,margins:m,textOpts:fTxt}),cell('State',{width:1150,margins:m,textOpts:fLbl}),cell((val('state')||'—').toUpperCase(),{width:1800,margins:m,textOpts:fTxt}),cell('PIN Code',{width:1050,margins:m,textOpts:fLbl}),cell((val('pin')||'—').toUpperCase(),{width:2506,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('5.',{width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Sex (Male/Female)',{width:1750,margins:m,textOpts:fLbl}),cell(val('sex').toUpperCase(),{colSpan:2,width:3100,margins:m,textOpts:fTxt}),cell('6. Date of Birth',{colSpan:2,width:2850,margins:m,textOpts:fLbl}),cell(val('dob'),{width:2506,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('7.',{width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('The special mark of Identification',{width:1750,margins:m,textOpts:fLbl}),cell((val('identification')||'—').toUpperCase(),{colSpan:5,width:8456,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('8.',{width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Specimen signature',{width:1750,margins:m,textOpts:fLbl}),cell(candSign?[new D.Paragraph({spacing:{before:0,after:0},children:[imgRun(candSign,86,20)]})]:'',{colSpan:5,width:8456,margins:{top:6,bottom:6,left:40,right:40}})]}),
+      new D.TableRow({children:[cell('9.',{rowSpan:2,width:380,margins:m,textOpts:{bold:true,size:13,line:180,align:D.AlignmentType.CENTER}}),cell('Academic Qualification (Last Passed): (a) Examination',{colSpan:2,width:3700,margins:m,textOpts:fLbl}),cell(lastExam||val('qualification').toUpperCase(),{colSpan:4,width:6506,margins:m,textOpts:fTxt})]}),
+      new D.TableRow({children:[cell('(b) Board / University',{width:1750,margins:m,textOpts:fLbl}),cell(lastBoard||'—',{colSpan:2,width:3100,margins:m,textOpts:fTxt}),cell('(c) Year of Passing',{colSpan:2,width:2850,margins:m,textOpts:fLbl}),cell(lastYear||'—',{width:2506,margins:m,textOpts:fTxt})]})
+    ],gridBorders);
+
+    const fSign=fixedTable([3800,2986,3800],[new D.TableRow({children:[
+      cell([p('',{after:80,line:160}),p('Signature of Centre Organiser With office Seal',{align:D.AlignmentType.CENTER,bold:true,size:13,line:170,border:{top:thinBorder}})],{width:3800,borders:noBorders,margins:{top:10,bottom:0,left:30,right:30}}),
+      cell('Date: '+val('application_date'),{width:2986,borders:noBorders,margins:{top:10,bottom:0,left:30,right:30},textOpts:{align:D.AlignmentType.CENTER,bold:true,size:13,line:170}}),
+      cell([
+        candSign?new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:0,after:5},children:[imgRun(candSign,86,20)]}):p('',{after:80,line:160}),
+        p('Signature of the Candidate',{align:D.AlignmentType.CENTER,bold:true,size:13,line:170,border:{top:thinBorder}})
+      ],{width:3800,borders:noBorders,margins:{top:10,bottom:0,left:30,right:30}})
+    ]})],noBorders);
+    return [topStrip,fHead,p('MUST FILL IN BLOCK LETTERS',{align:D.AlignmentType.CENTER,bold:true,size:12,before:10,after:10,line:170}),fTbl,fSign];
   };
 
   // ================= PAGE 4: LETTER OF UNDERTAKING FORM-B =================
@@ -1181,27 +1151,19 @@ async function generateWordDocx(){
   if(irmaImg) logoParaChildren.push(imgRun(irmaImg,52,52));
 
   const formBHead=new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{after:40},children:logoParaChildren});
-  const formBMeta=new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:noBorders,
-    rows:[new D.TableRow({children:[
-      cell('TO WHOM IT MAY CONCERN',{borders:noBorders,textOpts:{bold:true,size:18}}),
-      cell('Dated : '+val('application_date'),{borders:noBorders,textOpts:{bold:true,size:18,align:D.AlignmentType.RIGHT}})
-    ]})]
-  });
-  const formBSig=new D.Table({
-    width:{size:100,type:D.WidthType.PERCENTAGE},
-    borders:noBorders,
-    rows:[new D.TableRow({children:[
-      cell('',{borders:noBorders}),
-      cell([
-        candSign?new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candSign,120,32)]}):p('',{after:220}),
-        p('Signature of the student',{align:D.AlignmentType.CENTER,bold:true,size:17,border:{top:thinBorder}}),
-        p('MPD NO.- '+(val('mpd')||'…………………'),{align:D.AlignmentType.CENTER,bold:true,size:17}),
-        p('Centre No. - 067',{align:D.AlignmentType.CENTER,bold:true,size:17})
-      ],{width:3600,borders:noBorders})
-    ]})]
-  });
+  const formBMeta=fixedTable([7000,3586],[new D.TableRow({children:[
+    cell('TO WHOM IT MAY CONCERN',{width:7000,borders:noBorders,textOpts:{bold:true,size:18}}),
+    cell('Dated : '+val('application_date'),{width:3586,borders:noBorders,textOpts:{bold:true,size:18,align:D.AlignmentType.RIGHT}})
+  ]})],noBorders);
+  const formBSig=fixedTable([6986,3600],[new D.TableRow({children:[
+    cell('',{width:6986,borders:noBorders}),
+    cell([
+      candSign?new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[imgRun(candSign,120,32)]}):p('',{after:220}),
+      p('Signature of the student',{align:D.AlignmentType.CENTER,bold:true,size:17,border:{top:thinBorder}}),
+      p('MPD NO.- '+(val('mpd')||'…………………'),{align:D.AlignmentType.CENTER,bold:true,size:17}),
+      p('Centre No. - 067',{align:D.AlignmentType.CENTER,bold:true,size:17})
+    ],{width:3600,borders:noBorders})
+  ]})],noBorders);
 
   const doc=new D.Document({
     sections:[{
@@ -1214,8 +1176,8 @@ async function generateWordDocx(){
       children:[
         // Page 1
         p1Top,p1Header,p1Session,p1Table,
-        p('Enclosures: -',{bold:true,underline:true,size:16,before:50,after:20}),
-        ...enclosures.map(item=>p('•  '+item,{size:15,before:10,after:10})),
+        p('Enclosures: -',{bold:true,underline:true,size:15,before:30,after:10,line:190}),
+        ...enclosures.map(item=>p('•  '+item,{size:14,before:5,after:5,line:185})),
         new D.Paragraph({children:[new D.PageBreak()]}),
 
         // Page 2
@@ -1238,7 +1200,7 @@ async function generateWordDocx(){
 
         // Page 3 (Both FORM-F copies on 1 page)
         ...buildWordFormF('HEAD OFFICE COPY'),
-        p('',{before:60,after:70,border:{bottom:{style:D.BorderStyle.DASHED,size:6,color:'555555'}}}),
+        p('',{before:20,after:30,line:100,border:{bottom:{style:D.BorderStyle.DASHED,size:6,color:'555555'}}}),
         ...buildWordFormF('ORGANISERS’ COPY'),
         new D.Paragraph({children:[new D.PageBreak()]}),
 
